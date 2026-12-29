@@ -1,0 +1,535 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  TabType,
+  UserSettings,
+  WeekData,
+  DayData,
+} from './types';
+import {
+  getMondayOfWeek,
+  formatDateStr,
+  calcWeek,
+  getWeekDaysArray,
+} from './utils/calculator';
+import {
+  getDayDataSafe,
+  getProductiveStreak,
+  hasAnyLoggedData,
+} from './utils/productivity';
+import {
+  AppState,
+  defaultSettings,
+  exportState,
+  loadState,
+  saveState,
+} from './utils/storage';
+import {
+  BRAINROT_QUOTES,
+  CELEBRATION_IMAGES,
+  getAchievedMilestone,
+  getNextSequentialIndex,
+  pickNextIndex,
+} from './data/celebrations';
+import { Header } from './components/Header';
+import { Navigation } from './components/Navigation';
+import { HojeTab } from './components/HojeTab';
+import { AgendaTab } from './components/AgendaTab';
+import { SemanaTab } from './components/SemanaTab';
+import { ObjetivosTab } from './components/ObjetivosTab';
+import { PesoTab } from './components/PesoTab';
+import { CelebrationModal } from './components/CelebrationModal';
+import { DoomscrollingAlertModal } from './components/DoomscrollingAlertModal';
+
+interface CelebrationState {
+  isOpen: boolean;
+  milestone: number;
+  isWelcome: boolean;
+  isTest: boolean;
+  imageIndex: number;
+}
+
+export default function App() {
+  const [currentTab, setCurrentTab] = useState<TabType>('hoje');
+  const todayStr = formatDateStr(new Date());
+  const currentMondayStr = formatDateStr(getMondayOfWeek(new Date()));
+  const [agendaSelectedDate, setAgendaSelectedDate] = useState<string>(todayStr);
+  const [showMoveFreeDayWarning, setShowMoveFreeDayWarning] = useState<string | null>(null);
+
+  // Load initial state once via isolated storage module (safe migration)
+  const initialStateRef = useRef<AppState | null>(null);
+  if (initialStateRef.current === null) {
+    initialStateRef.current = loadState();
+  }
+
+  const [settings, setSettings] = useState<UserSettings>(initialStateRef.current.settings);
+  const [weeksData, setWeeksData] = useState<Record<string, WeekData>>(
+    initialStateRef.current.weeksData
+  );
+
+  // Celebration modal state
+  const [celebration, setCelebration] = useState<CelebrationState>({
+    isOpen: false,
+    milestone: 0,
+    isWelcome: false,
+    isTest: false,
+    imageIndex: 0,
+  });
+
+  // Doomscrolling alert modal state
+  const [doomModal, setDoomModal] = useState<{
+    isOpen: boolean;
+    dateStr: string | null;
+    quoteIndex: number;
+  }>({
+    isOpen: false,
+    dateStr: null,
+    quoteIndex: -1,
+  });
+  const lastBrainrotIdxRef = useRef<number>(-1);
+  const checkedWelcomeRef = useRef<boolean>(false);
+
+  // Auto-save via isolated storage module
+  useEffect(() => {
+    saveState({ settings, weeksData });
+  }, [settings, weeksData]);
+
+  const hasLoggedData = useMemo(() => hasAnyLoggedData(weeksData), [weeksData]);
+  const productiveStreak = useMemo(
+    () => getProductiveStreak(weeksData, settings, todayStr),
+    [weeksData, settings, todayStr]
+  );
+
+  // Welcome screen once when !hasSeenStartWelcome and no active productive streak yet
+  useEffect(() => {
+    if (checkedWelcomeRef.current) return;
+    checkedWelcomeRef.current = true;
+
+    if (productiveStreak === 0 && !settings.hasSeenStartWelcome) {
+      const nextImg = getNextSequentialIndex(
+        CELEBRATION_IMAGES.length,
+        settings.lastCelebrationImgIdx ?? -1
+      );
+      setCelebration({
+        isOpen: true,
+        milestone: 0,
+        isWelcome: true,
+        isTest: false,
+        imageIndex: nextImg,
+      });
+      setSettings((prev) => ({
+        ...prev,
+        lastCelebrationImgIdx: nextImg,
+      }));
+    }
+  }, [productiveStreak, settings.hasSeenStartWelcome, settings.lastCelebrationImgIdx]);
+
+  // Reset lastCelebratedMilestone when streak drops back to 0 (preserving unlockedMilestones)
+  // Trigger CelebrationModal when crossing a new milestone threshold
+  useEffect(() => {
+    if (celebration.isOpen) return;
+
+    if (productiveStreak === 0) {
+      if ((settings.lastCelebratedMilestone ?? 0) !== 0) {
+        setSettings((prev) => ({ ...prev, lastCelebratedMilestone: 0 }));
+      }
+      return;
+    }
+
+    const achieved = getAchievedMilestone(productiveStreak);
+    const lastCelebrated = settings.lastCelebratedMilestone ?? 0;
+
+    if (achieved !== null && achieved > lastCelebrated) {
+      const nextImg = pickNextIndex(
+        CELEBRATION_IMAGES.length,
+        settings.lastCelebrationImgIdx ?? -1
+      );
+      setSettings((prev) => {
+        const existingUnlocked = prev.unlockedMilestones || [];
+        const updatedUnlocked = existingUnlocked.includes(achieved)
+          ? existingUnlocked
+          : [...existingUnlocked, achieved].sort((a, b) => a - b);
+        return {
+          ...prev,
+          lastCelebratedMilestone: achieved,
+          unlockedMilestones: updatedUnlocked,
+          lastCelebrationImgIdx: nextImg,
+        };
+      });
+      setCelebration({
+        isOpen: true,
+        milestone: achieved,
+        isWelcome: false,
+        isTest: false,
+        imageIndex: nextImg,
+      });
+    }
+  }, [
+    productiveStreak,
+    settings.lastCelebratedMilestone,
+    settings.lastCelebrationImgIdx,
+    celebration.isOpen,
+  ]);
+
+  const handleCloseCelebration = () => {
+    if (celebration.isWelcome && !settings.hasSeenStartWelcome) {
+      setSettings((prev) => ({ ...prev, hasSeenStartWelcome: true }));
+    }
+    setCelebration((prev) => ({ ...prev, isOpen: false }));
+  };
+
+  const handleOpenTestCelebration = () => {
+    const nextImg = getNextSequentialIndex(
+      CELEBRATION_IMAGES.length,
+      settings.lastCelebrationImgIdx ?? -1
+    );
+    const previewMilestone =
+      productiveStreak >= 5 ? getAchievedMilestone(productiveStreak) ?? 5 : 0;
+    setSettings((prev) => ({ ...prev, lastCelebrationImgIdx: nextImg }));
+    setCelebration({
+      isOpen: true,
+      milestone: previewMilestone,
+      isWelcome: previewMilestone === 0,
+      isTest: true,
+      imageIndex: nextImg,
+    });
+  };
+
+  const handleDoomscrollingFallen = (dateStr: string) => {
+    if (settings.doomAlertEnabled === false) return;
+    const nextQuoteIdx = pickNextIndex(BRAINROT_QUOTES.length, lastBrainrotIdxRef.current);
+    lastBrainrotIdxRef.current = nextQuoteIdx;
+    setDoomModal({
+      isOpen: true,
+      dateStr,
+      quoteIndex: nextQuoteIdx,
+    });
+  };
+
+  const handleUndoDoomscrolling = () => {
+    if (doomModal.dateStr) {
+      handleUpdateDay(doomModal.dateStr, { noDoomscrolling: null });
+    }
+    setDoomModal((prev) => ({ ...prev, isOpen: false, dateStr: null }));
+  };
+
+  const handleExportBackup = () => {
+    const { json, filename, exportedAt } = exportState({ settings, weeksData });
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setSettings((prev) => ({ ...prev, lastBackupDate: exportedAt }));
+  };
+
+  const handleImportBackup = (imported: AppState) => {
+    setSettings(imported.settings);
+    setWeeksData(imported.weeksData);
+  };
+
+  // Get or initialize current week data
+  const currentWeekData: WeekData = weeksData[currentMondayStr] || {
+    weekStartDate: currentMondayStr,
+    format: 'sat_sun',
+    days: {},
+    extraItems: [],
+  };
+
+  const handleUpdateWeekData = (updatedWeek: WeekData) => {
+    const key = updatedWeek.weekStartDate || currentMondayStr;
+    setWeeksData((prev) => ({
+      ...prev,
+      [key]: updatedWeek,
+    }));
+  };
+
+  // Always update the exact week that owns `dateStr`
+  const handleUpdateDay = (dateStr: string, partial: Partial<DayData>) => {
+    const dObj = new Date(dateStr + 'T00:00:00');
+    const monStr = formatDateStr(getMondayOfWeek(dObj));
+    setWeeksData((prev) => {
+      const existingWeek: WeekData = prev[monStr] || {
+        weekStartDate: monStr,
+        format: 'sat_sun',
+        days: {},
+        extraItems: [],
+      };
+      const baseDay = getDayDataSafe(prev, dateStr, settings);
+      return {
+        ...prev,
+        [monStr]: {
+          ...existingWeek,
+          days: {
+            ...existingWeek.days,
+            [dateStr]: {
+              ...baseDay,
+              ...partial,
+            },
+          },
+        },
+      };
+    });
+  };
+
+  const handleToggleFreeDay = (targetDateStr: string) => {
+    const dObj = new Date(targetDateStr + 'T00:00:00');
+    const monStr = formatDateStr(getMondayOfWeek(dObj));
+    const week = weeksData[monStr] || {
+      weekStartDate: monStr,
+      format: 'sat_sun',
+      days: {},
+      extraItems: [],
+    };
+    const isCurrentlyFree = Boolean(week.days[targetDateStr]?.isFreeDay);
+
+    const existingFreeKey = Object.keys(week.days).find(
+      (k) => week.days[k]?.isFreeDay && k !== targetDateStr
+    );
+    if (!isCurrentlyFree && existingFreeKey) {
+      setShowMoveFreeDayWarning(targetDateStr);
+      return;
+    }
+
+    setWeeksData((prev) => {
+      const w: WeekData = prev[monStr] || {
+        weekStartDate: monStr,
+        format: 'sat_sun',
+        days: {},
+        extraItems: [],
+      };
+      const nextDays: Record<string, DayData> = { ...w.days };
+      Object.keys(nextDays).forEach((k) => {
+        nextDays[k] = { ...nextDays[k], isFreeDay: false };
+      });
+      if (!isCurrentlyFree) {
+        const baseDay = getDayDataSafe(prev, targetDateStr, settings);
+        nextDays[targetDateStr] = { ...baseDay, isFreeDay: true };
+      }
+      return {
+        ...prev,
+        [monStr]: {
+          ...w,
+          format: isCurrentlyFree ? w.format : 'one_free',
+          days: nextDays,
+        },
+      };
+    });
+    setShowMoveFreeDayWarning(null);
+  };
+
+  const handleConfirmMoveFreeDay = (newDateStr: string) => {
+    const dObj = new Date(newDateStr + 'T00:00:00');
+    const monStr = formatDateStr(getMondayOfWeek(dObj));
+    setWeeksData((prev) => {
+      const w: WeekData = prev[monStr] || {
+        weekStartDate: monStr,
+        format: 'sat_sun',
+        days: {},
+        extraItems: [],
+      };
+      const nextDays: Record<string, DayData> = { ...w.days };
+      Object.keys(nextDays).forEach((k) => {
+        nextDays[k] = { ...nextDays[k], isFreeDay: false };
+      });
+      const baseDay = getDayDataSafe(prev, newDateStr, settings);
+      nextDays[newDateStr] = { ...baseDay, isFreeDay: true };
+      return {
+        ...prev,
+        [monStr]: {
+          ...w,
+          format: 'one_free',
+          days: nextDays,
+        },
+      };
+    });
+    setShowMoveFreeDayWarning(null);
+  };
+
+  const handleEnableWeekendWorkout = (weekMondayStr: string) => {
+    const mon = new Date(weekMondayStr + 'T00:00:00');
+    const weekDates = getWeekDaysArray(mon);
+    const satStr = formatDateStr(weekDates[5]);
+    const sunStr = formatDateStr(weekDates[6]);
+    setWeeksData((prev) => {
+      const w: WeekData = prev[weekMondayStr] || {
+        weekStartDate: weekMondayStr,
+        format: 'sat_sun',
+        days: {},
+        extraItems: [],
+      };
+      const satDay = getDayDataSafe(prev, satStr, settings);
+      const targetStr = !satDay.enabledWorkout ? satStr : sunStr;
+      const targetDay = getDayDataSafe(prev, targetStr, settings);
+      return {
+        ...prev,
+        [weekMondayStr]: {
+          ...w,
+          days: {
+            ...w.days,
+            [targetStr]: {
+              ...targetDay,
+              enabledWorkout: true,
+              exerciseStatus: 'pendente',
+            },
+          },
+        },
+      };
+    });
+  };
+
+  const handleApplyExtraToCalories = (calories: number, targetMode: 'free_day' | 'divide') => {
+    setSettings((prev) => ({
+      ...prev,
+      calorieCompensationMode:
+        targetMode === 'free_day' ? 'free_day' : 'divide_remaining',
+    }));
+    const todayRaw = getDayDataSafe(weeksData, todayStr, settings);
+    const current = Number(todayRaw.consumedCalories) || 0;
+    handleUpdateDay(todayStr, { consumedCalories: current + calories });
+  };
+
+  const calculatedWeek = useMemo(
+    () => calcWeek(currentMondayStr, currentWeekData, settings),
+    [currentMondayStr, currentWeekData, settings]
+  );
+
+  const handleResetDefaults = () => {
+    setSettings((prev) => ({
+      ...defaultSettings,
+      weightHistory: prev.weightHistory,
+      currentWeight: prev.currentWeight,
+      annualGoals: prev.annualGoals,
+      hasSeenStartWelcome: prev.hasSeenStartWelcome,
+      lastCelebratedMilestone: prev.lastCelebratedMilestone,
+      unlockedMilestones: prev.unlockedMilestones,
+      lastCelebrationImgIdx: prev.lastCelebrationImgIdx,
+      lastBackupDate: prev.lastBackupDate,
+    }));
+  };
+
+  const handleClearCurrentWeek = () => {
+    setWeeksData((prev) => ({
+      ...prev,
+      [currentMondayStr]: {
+        weekStartDate: currentMondayStr,
+        format: 'sat_sun',
+        days: {},
+        extraItems: [],
+      },
+    }));
+  };
+
+  const summaryText = `Próximo dia livre: ${calculatedWeek.nextFreeDayText}`;
+  const currentBrainrotQuote =
+    doomModal.quoteIndex >= 0 && doomModal.quoteIndex < BRAINROT_QUOTES.length
+      ? BRAINROT_QUOTES[doomModal.quoteIndex]
+      : BRAINROT_QUOTES[0];
+
+  return (
+    <div className="min-h-screen bg-[#f2f7ff] text-[#2a437e] font-sans antialiased flex flex-col justify-between selection:bg-[#d6e4ff]">
+      <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
+        <Header summaryText={summaryText} />
+
+        <main className="flex-1">
+          {currentTab === 'hoje' && (
+            <HojeTab
+              todayStr={todayStr}
+              weeksData={weeksData}
+              calculatedWeek={calculatedWeek}
+              userSettings={settings}
+              onUpdateDay={handleUpdateDay}
+              onToggleFreeDay={handleToggleFreeDay}
+              onEnableWeekendWorkout={() => handleEnableWeekendWorkout(currentMondayStr)}
+              onDoomscrollingFallen={handleDoomscrollingFallen}
+              showMoveFreeDayWarning={showMoveFreeDayWarning}
+              onCancelMoveFreeDay={() => setShowMoveFreeDayWarning(null)}
+              onConfirmMoveFreeDay={handleConfirmMoveFreeDay}
+            />
+          )}
+          {currentTab === 'agenda' && (
+            <AgendaTab
+              todayStr={todayStr}
+              selectedDate={agendaSelectedDate}
+              onSelectDate={(dStr) => {
+                setAgendaSelectedDate(dStr);
+                setShowMoveFreeDayWarning(null);
+              }}
+              weeksData={weeksData}
+              calculatedWeek={calculatedWeek}
+              userSettings={settings}
+              onUpdateDay={handleUpdateDay}
+              onToggleFreeDay={handleToggleFreeDay}
+              onEnableWeekendWorkout={handleEnableWeekendWorkout}
+              onDoomscrollingFallen={handleDoomscrollingFallen}
+              showMoveFreeDayWarning={showMoveFreeDayWarning}
+              onCancelMoveFreeDay={() => setShowMoveFreeDayWarning(null)}
+              onConfirmMoveFreeDay={handleConfirmMoveFreeDay}
+            />
+          )}
+          {currentTab === 'semana' && (
+            <SemanaTab
+              currentWeekData={currentWeekData}
+              weeksData={weeksData}
+              calculatedWeek={calculatedWeek}
+              userSettings={settings}
+              onUpdateWeekData={handleUpdateWeekData}
+              onApplyExtraToCalories={handleApplyExtraToCalories}
+            />
+          )}
+          {currentTab === 'objetivos' && (
+            <ObjetivosTab
+              userSettings={settings}
+              weeksData={weeksData}
+              onUpdateSettings={setSettings}
+              onGoToPeso={() => setCurrentTab('peso')}
+            />
+          )}
+          {currentTab === 'peso' && (
+            <PesoTab
+              userSettings={settings}
+              hasLoggedData={hasLoggedData}
+              onUpdateSettings={setSettings}
+              onResetDefaults={handleResetDefaults}
+              onClearCurrentWeek={handleClearCurrentWeek}
+              onOpenTestCelebration={handleOpenTestCelebration}
+              onExportBackup={handleExportBackup}
+              onImportBackup={handleImportBackup}
+            />
+          )}
+        </main>
+      </div>
+
+      <Navigation
+        currentTab={currentTab}
+        onTabChange={(tab) => {
+          setCurrentTab(tab);
+          setShowMoveFreeDayWarning(null);
+        }}
+      />
+
+      <CelebrationModal
+        isOpen={celebration.isOpen}
+        milestone={celebration.milestone}
+        isWelcome={celebration.isWelcome}
+        isTest={celebration.isTest}
+        imageIndex={celebration.imageIndex}
+        onClose={handleCloseCelebration}
+      />
+
+      <DoomscrollingAlertModal
+        isOpen={doomModal.isOpen}
+        quote={currentBrainrotQuote}
+        hoursEstimate={settings.doomHoursEstimate ?? 6}
+        onUpdateHours={(hours) =>
+          setSettings((prev) => ({ ...prev, doomHoursEstimate: hours }))
+        }
+        onConfirmKeep={() => setDoomModal((prev) => ({ ...prev, isOpen: false }))}
+        onUndoMark={handleUndoDoomscrolling}
+      />
+    </div>
+  );
+}

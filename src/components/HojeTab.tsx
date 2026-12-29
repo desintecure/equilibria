@@ -1,0 +1,159 @@
+import React from 'react';
+import {
+  DayData,
+  WeekData,
+  CalculatedWeekResult,
+  UserSettings,
+} from '../types';
+import {
+  getDayDataSafe,
+  getRealityCheckStats,
+} from '../utils/productivity';
+import { formatDateStr, formatFriendlyDate } from '../utils/calculator';
+import { UnifiedQuoteCard } from './UnifiedQuoteCard';
+import { DailyChecklist } from './DailyChecklist';
+import { AlertTriangle, BookOpen, Dumbbell } from 'lucide-react';
+
+interface HojeTabProps {
+  todayStr: string;
+  weeksData: Record<string, WeekData>;
+  calculatedWeek: CalculatedWeekResult;
+  userSettings: UserSettings;
+  onUpdateDay: (dateStr: string, partial: Partial<DayData>) => void;
+  onToggleFreeDay: (dateStr: string) => void;
+  onEnableWeekendWorkout: () => void;
+  onDoomscrollingFallen?: (dateStr: string) => void;
+  showMoveFreeDayWarning: string | null;
+  onCancelMoveFreeDay: () => void;
+  onConfirmMoveFreeDay: (dateStr: string) => void;
+}
+
+export const HojeTab: React.FC<HojeTabProps> = ({
+  todayStr,
+  weeksData,
+  calculatedWeek,
+  userSettings,
+  onUpdateDay,
+  onToggleFreeDay,
+  onEnableWeekendWorkout,
+  onDoomscrollingFallen,
+  showMoveFreeDayWarning,
+  onCancelMoveFreeDay,
+  onConfirmMoveFreeDay,
+}) => {
+  const todayDay = getDayDataSafe(weeksData, todayStr, userSettings);
+  const todayCalc =
+    calculatedWeek.days[todayStr] ||
+    Object.values(calculatedWeek.days)[0];
+
+  const stats = getRealityCheckStats(weeksData, userSettings, todayStr);
+  const { consecutiveZeroDays, daysSinceStudy, daysSinceWorkout, shouldTriggerAlert, todaySummary } = stats;
+
+  const studyPending = !todaySummary.studied;
+  const workoutPending =
+    todayDay.exerciseStatus !== 'descanso' && !todaySummary.exercised;
+
+  const badgeClasses =
+    todaySummary.statusLabel === 'ZERADO'
+      ? 'bg-[#ffe8ec] text-[#d94b64] border-[#f7bcc8]'
+      : todaySummary.statusLabel === 'CUMPRIDO'
+      ? 'bg-[#e7f9f1] text-[#1d9a6c] border-[#9be3c5]'
+      : 'bg-[#e6f0ff] text-[#2a437e] border-[#cde1ff]';
+
+  const todayFormatted = formatFriendlyDate(new Date(todayStr + 'T00:00:00'));
+
+  return (
+    <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
+      {/* Reality check coral alert when consecutive previous zeroed days >= threshold */}
+      {shouldTriggerAlert && (
+        <div className="app-card-coral p-4 space-y-2.5 animate-fadeIn">
+          <div className="flex items-start gap-2.5">
+            <div className="w-9 h-9 rounded-2xl bg-[#d94b64] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <AlertTriangle className="w-5 h-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#d94b64]">
+                Choque de realidade · {consecutiveZeroDays} dias seguidos no zero
+              </p>
+              <p className="text-xs font-bold text-[#7d1f32] mt-1 leading-snug">
+                Você completou {consecutiveZeroDays} dias anteriores sem bater um dia produtivo (mínimo 4/6 itens) e está entrando no {consecutiveZeroDays + 1}º dia. Ficar parada o dia todo no Twitter não traz aprovação, CNH, inglês nem resultado no peso. Fecha o feed e executa hoje.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Top status strip: date, status badge, discreet delay counters */}
+      <div className="app-card px-4 py-3 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+              Hoje · {todayFormatted}
+            </p>
+            <p className="text-xs font-extrabold text-[#2a437e]">
+              {todaySummary.checklistDone}/6 itens · {todaySummary.pillarsDone}/4 pilares
+            </p>
+          </div>
+          <span
+            className={`px-3 py-1 rounded-full text-[11px] font-extrabold border shrink-0 ${badgeClasses}`}
+          >
+            {todaySummary.statusLabel}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 border-t border-[#cde1ff]/60 text-[11px] font-bold">
+          <span
+            className={`inline-flex items-center gap-1 ${
+              daysSinceStudy > 0 ? 'text-[#d94b64]' : 'text-[#1d9a6c]'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            {todaySummary.studied
+              ? 'Estudo cumprido hoje'
+              : daysSinceStudy === 0
+              ? 'Estudo pendente hoje'
+              : `${daysSinceStudy} ${daysSinceStudy === 1 ? 'dia' : 'dias'} sem estudar`}
+          </span>
+          <span className="text-[#cde1ff]">•</span>
+          <span
+            className={`inline-flex items-center gap-1 ${
+              daysSinceWorkout > 0 ? 'text-[#d94b64]' : 'text-[#1d9a6c]'
+            }`}
+          >
+            <Dumbbell className="w-3.5 h-3.5" />
+            {todaySummary.exercised
+              ? 'Treino cumprido hoje'
+              : daysSinceWorkout === 0
+              ? 'Treino pendente hoje'
+              : `${daysSinceWorkout} ${daysSinceWorkout === 1 ? 'dia' : 'dias'} sem treinar`}
+          </span>
+        </div>
+      </div>
+
+      {/* Unified Focus + Locked AHOF Quote Bubble */}
+      <UnifiedQuoteCard
+        studyPending={studyPending}
+        workoutPending={workoutPending}
+      />
+
+      {/* Full Daily Checklist (reused in Agenda) */}
+      <DailyChecklist
+        dateStr={todayStr}
+        dayRaw={todayDay}
+        dayCalc={todayCalc}
+        calculatedWeek={calculatedWeek}
+        userSettings={userSettings}
+        onUpdateDay={onUpdateDay}
+        onToggleFreeDay={onToggleFreeDay}
+        onEnableWeekendWorkout={onEnableWeekendWorkout}
+        onDoomscrollingFallen={onDoomscrollingFallen}
+        showMoveFreeDayWarning={showMoveFreeDayWarning}
+        onCancelMoveFreeDay={onCancelMoveFreeDay}
+        onConfirmMoveFreeDay={onConfirmMoveFreeDay}
+        compactHeader
+      />
+    </div>
+  );
+};
+
+export { formatDateStr };

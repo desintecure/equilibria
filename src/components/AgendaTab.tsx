@@ -1,0 +1,405 @@
+import React, { useMemo, useState } from 'react';
+import {
+  DayData,
+  WeekData,
+  CalculatedWeekResult,
+  UserSettings,
+} from '../types';
+import {
+  calcWeek,
+  formatDateStr,
+  getMondayOfWeek,
+  addDays,
+  formatFriendlyDate,
+} from '../utils/calculator';
+import {
+  getDayDataSafe,
+  evaluateDayProductivity,
+} from '../utils/productivity';
+import { DailyChecklist } from './DailyChecklist';
+import { ChevronLeft, ChevronRight, Award, Dumbbell, Check } from 'lucide-react';
+
+interface AgendaTabProps {
+  todayStr: string;
+  selectedDate: string;
+  onSelectDate: (dateStr: string) => void;
+  weeksData: Record<string, WeekData>;
+  calculatedWeek: CalculatedWeekResult;
+  userSettings: UserSettings;
+  onUpdateDay: (dateStr: string, partial: Partial<DayData>) => void;
+  onToggleFreeDay: (dateStr: string) => void;
+  onEnableWeekendWorkout: (weekMondayStr: string) => void;
+  onDoomscrollingFallen?: (dateStr: string) => void;
+  showMoveFreeDayWarning: string | null;
+  onCancelMoveFreeDay: () => void;
+  onConfirmMoveFreeDay: (dateStr: string) => void;
+}
+
+export const AgendaTab: React.FC<AgendaTabProps> = ({
+  todayStr,
+  selectedDate,
+  onSelectDate,
+  weeksData,
+  calculatedWeek,
+  userSettings,
+  onUpdateDay,
+  onToggleFreeDay,
+  onEnableWeekendWorkout,
+  onDoomscrollingFallen,
+  showMoveFreeDayWarning,
+  onCancelMoveFreeDay,
+  onConfirmMoveFreeDay,
+}) => {
+  const [viewMode, setViewMode] = useState<'month' | 'week'>('month');
+  const [currentMonthDate, setCurrentMonthDate] = useState<Date>(
+    () => new Date(selectedDate + 'T00:00:00')
+  );
+
+  const selectedMondayStr = formatDateStr(
+    getMondayOfWeek(new Date(selectedDate + 'T00:00:00'))
+  );
+  const selectedMondayDate = new Date(selectedMondayStr + 'T00:00:00');
+
+  // Ensure displayed week calculation matches the currently selected date's week
+  const activeWeekData: WeekData = weeksData[selectedMondayStr] || {
+    weekStartDate: selectedMondayStr,
+    format: 'sat_sun',
+    days: {},
+    extraItems: [],
+  };
+
+  const activeCalcWeek = useMemo(() => {
+    if (calculatedWeek.mondayDateStr === selectedMondayStr) return calculatedWeek;
+    return calcWeek(selectedMondayStr, activeWeekData, userSettings);
+  }, [calculatedWeek, selectedMondayStr, activeWeekData, userSettings]);
+
+  const minPillars = userSettings.productivityCfg?.minPillarsForProductiveDay || 1;
+
+  const handlePrevPeriod = () => {
+    if (viewMode === 'month') {
+      const newM = new Date(currentMonthDate);
+      newM.setMonth(newM.getMonth() - 1);
+      setCurrentMonthDate(newM);
+    } else {
+      const prevMon = addDays(selectedMondayDate, -7);
+      const prevStr = formatDateStr(prevMon);
+      onSelectDate(prevStr);
+      setCurrentMonthDate(prevMon);
+    }
+  };
+
+  const handleNextPeriod = () => {
+    if (viewMode === 'month') {
+      const newM = new Date(currentMonthDate);
+      newM.setMonth(newM.getMonth() + 1);
+      setCurrentMonthDate(newM);
+    } else {
+      const nextMon = addDays(selectedMondayDate, 7);
+      const nextStr = formatDateStr(nextMon);
+      onSelectDate(nextStr);
+      setCurrentMonthDate(nextMon);
+    }
+  };
+
+  const handleJumpToday = () => {
+    const today = new Date(todayStr + 'T00:00:00');
+    setCurrentMonthDate(today);
+    onSelectDate(todayStr);
+  };
+
+  const selectedDayRaw = getDayDataSafe(weeksData, selectedDate, userSettings);
+  const selectedCalcDay =
+    activeCalcWeek.days[selectedDate] || Object.values(activeCalcWeek.days)[0];
+
+  const year = currentMonthDate.getFullYear();
+  const month = currentMonthDate.getMonth();
+  const firstDayOfMonth = new Date(year, month, 1);
+  const lastDayOfMonth = new Date(year, month + 1, 0);
+  const startingDayOfWeek = firstDayOfMonth.getDay();
+  const totalDaysInMonth = lastDayOfMonth.getDate();
+
+  const monthNames = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+  ];
+
+  // Cache weekly calculations for the visible month
+  const monthWeeksCalc = useMemo(() => {
+    const cache: Record<string, CalculatedWeekResult> = {};
+    for (let dayNum = 1; dayNum <= totalDaysInMonth; dayNum++) {
+      const dObj = new Date(year, month, dayNum);
+      const monStr = formatDateStr(getMondayOfWeek(dObj));
+      if (!cache[monStr]) {
+        const wData: WeekData = weeksData[monStr] || {
+          weekStartDate: monStr,
+          format: 'sat_sun',
+          days: {},
+          extraItems: [],
+        };
+        cache[monStr] = calcWeek(monStr, wData, userSettings);
+      }
+    }
+    return cache;
+  }, [year, month, totalDaysInMonth, weeksData, userSettings]);
+
+  return (
+    <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
+      {/* Switcher & Header Controls */}
+      <div className="app-card p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex bg-[#f2f7ff] p-1 rounded-full border border-[#cde1ff]/70">
+            <button
+              type="button"
+              onClick={() => setViewMode('month')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                viewMode === 'month'
+                  ? 'bg-[#5289f6] text-white shadow-xs'
+                  : 'text-[#6b8ec4]'
+              }`}
+            >
+              Mês
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('week')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                viewMode === 'week'
+                  ? 'bg-[#5289f6] text-white shadow-xs'
+                  : 'text-[#6b8ec4]'
+              }`}
+            >
+              Semana
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={handleJumpToday}
+            className="text-xs font-bold px-3.5 py-1.5 bg-[#e6f0ff] text-[#2a437e] rounded-full hover:bg-[#d6e4ff] transition-all border border-[#cde1ff]"
+          >
+            Hoje
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between pt-1">
+          <button
+            type="button"
+            onClick={handlePrevPeriod}
+            className="w-9 h-9 rounded-full bg-[#f2f7ff] border border-[#cde1ff] flex items-center justify-center text-[#2a437e] hover:bg-[#e6f0ff] transition-all"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <h2 className="text-base font-extrabold text-[#2a437e] capitalize">
+            {viewMode === 'month'
+              ? `${monthNames[month]} de ${year}`
+              : `Semana de ${selectedMondayDate.toLocaleDateString('pt-BR', {
+                  day: 'numeric',
+                  month: 'short',
+                })}`}
+          </h2>
+          <button
+            type="button"
+            onClick={handleNextPeriod}
+            className="w-9 h-9 rounded-full bg-[#f2f7ff] border border-[#cde1ff] flex items-center justify-center text-[#2a437e] hover:bg-[#e6f0ff] transition-all"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Calendar Grid */}
+        {viewMode === 'month' && (
+          <div className="pt-1 space-y-2">
+            <div className="grid grid-cols-7 text-center text-xs font-extrabold text-[#6b8ec4]">
+              <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+            </div>
+            <div className="grid grid-cols-7 gap-1.5">
+              {Array.from({ length: startingDayOfWeek }).map((_, i) => (
+                <div key={`empty-${i}`} className="h-14" />
+              ))}
+
+              {Array.from({ length: totalDaysInMonth }).map((_, i) => {
+                const dayNum = i + 1;
+                const dObj = new Date(year, month, dayNum);
+                const dStr = formatDateStr(dObj);
+                const monStr = formatDateStr(getMondayOfWeek(dObj));
+                const isSelected = selectedDate === dStr;
+                const isToday = todayStr === dStr;
+                const isPast = dStr < todayStr;
+                const dayCalc = monthWeeksCalc[monStr]?.days?.[dStr];
+                const dayRaw = getDayDataSafe(weeksData, dStr, userSettings);
+                const prod = evaluateDayProductivity(dayRaw, minPillars);
+
+                const isFree = dayCalc?.isFreeDay && Boolean(weeksData[monStr]?.days?.[dStr]?.isFreeDay);
+                const calPct =
+                  dayCalc && dayCalc.effectiveCalories > 0 && dayCalc.consumedCalories > 0
+                    ? Math.min(100, Math.round((dayCalc.consumedCalories / dayCalc.effectiveCalories) * 100))
+                    : 0;
+                const calOver = dayCalc && dayCalc.consumedCalories > dayCalc.effectiveCalories + 50;
+                const isZeroedPast = isPast && !prod.isProductive && !prod.caloriesLogged;
+
+                return (
+                  <button
+                    key={dStr}
+                    type="button"
+                    onClick={() => onSelectDate(dStr)}
+                    className={`h-14 rounded-2xl flex flex-col items-center justify-between py-1.5 px-1 relative transition-all border ${
+                      isSelected
+                        ? 'border-[#5289f6] bg-[#e6f0ff] shadow-xs ring-2 ring-[#5289f6]/25'
+                        : isZeroedPast
+                        ? 'border-[#f7bcc8] bg-[#ffe8ec]/75 hover:border-[#d94b64]'
+                        : prod.isProductive
+                        ? 'border-[#9be3c5] bg-[#e7f9f1]/70 hover:border-[#3ecf8e]'
+                        : isToday
+                        ? 'border-[#5289f6]/60 bg-white'
+                        : 'border-[#d4e3fc] bg-white hover:border-[#5289f6]'
+                    }`}
+                  >
+                    <span
+                      className={`text-[11px] font-extrabold leading-none ${
+                        isSelected
+                          ? 'text-[#5289f6]'
+                          : isZeroedPast
+                          ? 'text-[#d94b64]'
+                          : 'text-[#2a437e]'
+                      }`}
+                    >
+                      {dayNum}
+                    </span>
+
+                    {/* Icons row */}
+                    <div className="flex items-center justify-center gap-0.5 h-3">
+                      {isFree && (
+                        <Award className="w-2.5 h-2.5 text-[#b7791f] fill-[#f5b942]" />
+                      )}
+                      {prod.exercised && (
+                        <Dumbbell className="w-2.5 h-2.5 text-[#5289f6]" />
+                      )}
+                      {prod.isProductive && (
+                        <Check className="w-2.5 h-2.5 text-[#1d9a6c] stroke-[3]" />
+                      )}
+                      {isZeroedPast && !prod.isProductive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#d94b64]" />
+                      )}
+                    </div>
+
+                    {/* Mini calorie progress bar */}
+                    <div className="w-full h-1 bg-[#e6f0ff] rounded-full overflow-hidden">
+                      {calPct > 0 && (
+                        <div
+                          className={`h-full rounded-full ${
+                            calOver ? 'bg-[#d94b64]' : 'bg-[#5289f6]'
+                          }`}
+                          style={{ width: `${calPct}%` }}
+                        />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Subtle legend */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-bold text-[#6b8ec4]">
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#e7f9f1] border border-[#9be3c5]" />
+                Produtivo
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffe8ec] border border-[#f7bcc8]" />
+                Zerado
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Award className="w-2.5 h-2.5 text-[#b7791f] fill-[#f5b942]" />
+                Livre
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Dumbbell className="w-2.5 h-2.5 text-[#5289f6]" />
+                Treino
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Week view */}
+        {viewMode === 'week' && (
+          <div className="space-y-2 pt-1">
+            {Object.values(activeCalcWeek.days).map((dayCalc) => {
+              const dObj = new Date(dayCalc.dateStr + 'T00:00:00');
+              const isSelected = selectedDate === dayCalc.dateStr;
+              const raw = getDayDataSafe(weeksData, dayCalc.dateStr, userSettings);
+              const prod = evaluateDayProductivity(raw, minPillars);
+              const isPast = dayCalc.dateStr < todayStr;
+              const isZeroed = isPast && !prod.isProductive && !prod.caloriesLogged;
+
+              return (
+                <button
+                  key={dayCalc.dateStr}
+                  type="button"
+                  onClick={() => onSelectDate(dayCalc.dateStr)}
+                  className={`w-full p-3 rounded-2xl flex items-center justify-between gap-2 transition-all border text-left ${
+                    isSelected
+                      ? 'border-[#5289f6] bg-[#e6f0ff]'
+                      : isZeroed
+                      ? 'border-[#f7bcc8] bg-[#ffe8ec]/70'
+                      : 'border-[#d4e3fc] bg-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#f2f7ff] border border-[#cde1ff] flex flex-col items-center justify-center font-bold text-xs text-[#2a437e] shrink-0">
+                      <span>{dObj.getDate()}</span>
+                      <span className="text-[10px] text-[#6b8ec4] uppercase">
+                        {dObj
+                          .toLocaleDateString('pt-BR', { weekday: 'short' })
+                          .replace('.', '')}
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold text-[#2a437e] flex items-center gap-1 capitalize truncate">
+                        {dayCalc.isFreeDay && raw.isFreeDay && (
+                          <Award className="w-3 h-3 text-[#b7791f] fill-[#f5b942] shrink-0" />
+                        )}
+                        <span className="truncate">{formatFriendlyDate(dObj)}</span>
+                      </div>
+                      <p className="text-[11px] font-semibold text-[#6b8ec4] truncate">
+                        {dayCalc.consumedCalories > 0
+                          ? `${dayCalc.consumedCalories} / ${dayCalc.effectiveCalories} kcal`
+                          : `${dayCalc.effectiveCalories} kcal meta`}{' '}
+                        · {dayCalc.exerciseStatus === 'feito' ? 'Treino feito' : `${dayCalc.effectiveExerciseMinutes} min`}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+                      prod.isProductive
+                        ? 'bg-[#e7f9f1] text-[#1d9a6c]'
+                        : isZeroed
+                        ? 'bg-[#ffe8ec] text-[#d94b64]'
+                        : 'bg-[#e6f0ff] text-[#6b8ec4]'
+                    }`}
+                  >
+                    {prod.checklistDone}/6
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Full Daily Checklist reused from Hoje */}
+      <DailyChecklist
+        dateStr={selectedDate}
+        dayRaw={selectedDayRaw}
+        dayCalc={selectedCalcDay}
+        calculatedWeek={activeCalcWeek}
+        userSettings={userSettings}
+        onUpdateDay={onUpdateDay}
+        onToggleFreeDay={onToggleFreeDay}
+        onEnableWeekendWorkout={() => onEnableWeekendWorkout(selectedMondayStr)}
+        onDoomscrollingFallen={onDoomscrollingFallen}
+        showMoveFreeDayWarning={showMoveFreeDayWarning}
+        onCancelMoveFreeDay={onCancelMoveFreeDay}
+        onConfirmMoveFreeDay={onConfirmMoveFreeDay}
+      />
+    </div>
+  );
+};

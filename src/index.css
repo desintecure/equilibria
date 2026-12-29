@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-app: #f2f7ff;
+    --card-bg: #ffffff;
+    --card-border: #cde1ff;
+    --text-main: #2a437e;
+    --text-soft: #6b8ec4;
+    --blue-baby: #e6f0ff;
+    --blue-accent: #5289f6;
+    --coral-bg: #ffe8ec;
+    --coral-accent: #d94b64;
+    --coral-border: #f7bcc8;
+    --mint-bg: #e7f9f1;
+    --mint-accent: #1d9a6c;
+    --mint-solid: #3ecf8e;
+    --gold-solid: #f5b942;
+    --gold-bg: #fff8e6;
+    --gold-accent: #b7791f;
+  }
+
+  html, body, #root {
+    background-color: #f2f7ff !important;
+    color: #2a437e !important;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.app-card {
+  background-color: #ffffff !important;
+  border: 2px solid #cde1ff !important;
+  border-radius: 30px !important;
+  box-shadow: 0 12px 35px rgba(82, 137, 246, 0.08) !important;
+}
+
+.app-card-coral {
+  background-color: #ffe8ec !important;
+  border: 2px solid #f7bcc8 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 10px 28px rgba(217, 75, 100, 0.1) !important;
+}
+
+.app-card-gold {
+  background-color: #fffaf0 !important;
+  border: 2px solid #f5d892 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 10px 28px rgba(245, 185, 66, 0.12) !important;
+}
+
+.pill-btn {
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 6px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cde1ff;
+  border-radius: 9999px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes sparklePulse {
+  0%, 100% { transform: scale(0.85) translateY(0px); opacity: 0.45; }
+  50% { transform: scale(1.25) translateY(-6px); opacity: 0.95; }
+}
+
+.celebration-sparkle {
+  animation: sparklePulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-sparkle,
+  .animate-fadeIn {
+    animation: none !important;
+  }
+}
+
