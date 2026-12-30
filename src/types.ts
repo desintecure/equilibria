@@ -123,6 +123,7 @@ export interface UserSettings {
   hasSeenStartWelcome?: boolean;
   lastCelebratedMilestone?: number;
   unlockedMilestones?: number[];
+  usedCelebrationImages?: number[];
   lastCelebrationImgIdx?: number;
   lastBackupDate?: string | null;
   doomAlertEnabled?: boolean;

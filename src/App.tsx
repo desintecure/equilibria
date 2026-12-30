@@ -27,8 +27,7 @@ import {
   BRAINROT_QUOTES,
   CELEBRATION_IMAGES,
   getAchievedMilestone,
-  getNextSequentialIndex,
-  pickNextIndex,
+  getNextUniqueCelebrationImageIndex,
 } from './data/celebrations';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
@@ -55,43 +54,54 @@ export default function App() {
   const [agendaSelectedDate, setAgendaSelectedDate] = useState<string>(todayStr);
   const [showMoveFreeDayWarning, setShowMoveFreeDayWarning] = useState<string | null>(null);
 
-  // Load initial state once via isolated storage module (safe migration)
-  const initialStateRef = useRef<AppState | null>(null);
-  if (initialStateRef.current === null) {
-    initialStateRef.current = loadState();
-  }
+  const [settings, setSettings] = useState<UserSettings>(defaultSettings);
+  const [weeksData, setWeeksData] = useState<Record<string, WeekData>>({});
+  const [isCloudLoaded, setIsCloudLoaded] = useState<boolean>(false);
+  const [isSyncingToCloud, setIsSyncingToCloud] = useState<boolean>(false);
 
-  const [settings, setSettings] = useState<UserSettings>(initialStateRef.current.settings);
-  const [weeksData, setWeeksData] = useState<Record<string, WeekData>>(
-    initialStateRef.current.weeksData
-  );
-
-  // Celebration modal state
-  const [celebration, setCelebration] = useState<CelebrationState>({
-    isOpen: false,
-    milestone: 0,
-    isWelcome: false,
-    isTest: false,
-    imageIndex: 0,
-  });
-
-  // Doomscrolling alert modal state
-  const [doomModal, setDoomModal] = useState<{
-    isOpen: boolean;
-    dateStr: string | null;
-    quoteIndex: number;
-  }>({
-    isOpen: false,
-    dateStr: null,
-    quoteIndex: -1,
-  });
-  const lastBrainrotIdxRef = useRef<number>(-1);
-  const checkedWelcomeRef = useRef<boolean>(false);
-
-  // Auto-save via isolated storage module
+  // Load from Firestore on mount (with localStorage fallback)
   useEffect(() => {
-    saveState({ settings, weeksData });
-  }, [settings, weeksData]);
+    let isMounted = true;
+    loadCloudState()
+      .then((cloudState) => {
+        if (!isMounted) return;
+        if (cloudState && (Object.keys(cloudState.weeksData).length > 0 || cloudState.settings)) {
+          setSettings(cloudState.settings);
+          setWeeksData(cloudState.weeksData);
+          setIsCloudLoaded(true);
+        } else {
+          // Fallback to local storage
+          const local = loadState();
+          setSettings(local.settings);
+          setWeeksData(local.weeksData);
+          setIsCloudLoaded(true);
+        }
+      })
+      .catch(() => {
+        if (!isMounted) return;
+        const local = loadState();
+        setSettings(local.settings);
+        setWeeksData(local.weeksData);
+        setIsCloudLoaded(true);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Auto-save to localStorage AND Firestore cloud when loaded
+  useEffect(() => {
+    const currentState = { settings, weeksData };
+    saveState(currentState);
+
+    if (isCloudLoaded) {
+      setIsSyncingToCloud(true);
+      saveCloudState(currentState).finally(() => {
+        setIsSyncingToCloud(false);
+      });
+    }
+  }, [settings, weeksData, isCloudLoaded]);
 
   const hasLoggedData = useMemo(() => hasAnyLoggedData(weeksData), [weeksData]);
   const productiveStreak = useMemo(
@@ -105,10 +115,10 @@ export default function App() {
     checkedWelcomeRef.current = true;
 
     if (productiveStreak === 0 && !settings.hasSeenStartWelcome) {
-      const nextImg = getNextSequentialIndex(
-        CELEBRATION_IMAGES.length,
-        settings.lastCelebrationImgIdx ?? -1
-      );
+      const used = settings.usedCelebrationImages || [];
+      const nextImg = getNextUniqueCelebrationImageIndex(used);
+      const updatedUsed = used.includes(nextImg) ? used : [...used, nextImg];
+
       setCelebration({
         isOpen: true,
         milestone: 0,
@@ -118,10 +128,11 @@ export default function App() {
       });
       setSettings((prev) => ({
         ...prev,
+        usedCelebrationImages: updatedUsed,
         lastCelebrationImgIdx: nextImg,
       }));
     }
-  }, [productiveStreak, settings.hasSeenStartWelcome, settings.lastCelebrationImgIdx]);
+  }, [productiveStreak, settings.hasSeenStartWelcome, settings.usedCelebrationImages]);
 
   // Reset lastCelebratedMilestone when streak drops back to 0 (preserving unlockedMilestones)
   // Trigger CelebrationModal when crossing a new milestone threshold
@@ -139,10 +150,10 @@ export default function App() {
     const lastCelebrated = settings.lastCelebratedMilestone ?? 0;
 
     if (achieved !== null && achieved > lastCelebrated) {
-      const nextImg = pickNextIndex(
-        CELEBRATION_IMAGES.length,
-        settings.lastCelebrationImgIdx ?? -1
-      );
+      const used = settings.usedCelebrationImages || [];
+      const nextImg = getNextUniqueCelebrationImageIndex(used);
+      const updatedUsed = used.includes(nextImg) ? used : [...used, nextImg];
+
       setSettings((prev) => {
         const existingUnlocked = prev.unlockedMilestones || [];
         const updatedUnlocked = existingUnlocked.includes(achieved)
@@ -152,6 +163,7 @@ export default function App() {
           ...prev,
           lastCelebratedMilestone: achieved,
           unlockedMilestones: updatedUnlocked,
+          usedCelebrationImages: updatedUsed,
           lastCelebrationImgIdx: nextImg,
         };
       });
@@ -166,7 +178,7 @@ export default function App() {
   }, [
     productiveStreak,
     settings.lastCelebratedMilestone,
-    settings.lastCelebrationImgIdx,
+    settings.usedCelebrationImages,
     celebration.isOpen,
   ]);
 
@@ -178,13 +190,17 @@ export default function App() {
   };
 
   const handleOpenTestCelebration = () => {
-    const nextImg = getNextSequentialIndex(
-      CELEBRATION_IMAGES.length,
-      settings.lastCelebrationImgIdx ?? -1
-    );
+    const used = settings.usedCelebrationImages || [];
+    const nextImg = getNextUniqueCelebrationImageIndex(used);
+    const updatedUsed = used.includes(nextImg) ? used : [...used, nextImg];
+
     const previewMilestone =
       productiveStreak >= 5 ? getAchievedMilestone(productiveStreak) ?? 5 : 0;
-    setSettings((prev) => ({ ...prev, lastCelebrationImgIdx: nextImg }));
+    setSettings((prev) => ({
+      ...prev,
+      usedCelebrationImages: updatedUsed,
+      lastCelebrationImgIdx: nextImg,
+    }));
     setCelebration({
       isOpen: true,
       milestone: previewMilestone,
@@ -196,7 +212,10 @@ export default function App() {
 
   const handleDoomscrollingFallen = (dateStr: string) => {
     if (settings.doomAlertEnabled === false) return;
-    const nextQuoteIdx = pickNextIndex(BRAINROT_QUOTES.length, lastBrainrotIdxRef.current);
+    let nextQuoteIdx = Math.floor(Math.random() * BRAINROT_QUOTES.length);
+    if (nextQuoteIdx === lastBrainrotIdxRef.current && BRAINROT_QUOTES.length > 1) {
+      nextQuoteIdx = (lastBrainrotIdxRef.current + 1) % BRAINROT_QUOTES.length;
+    }
     lastBrainrotIdxRef.current = nextQuoteIdx;
     setDoomModal({
       isOpen: true,

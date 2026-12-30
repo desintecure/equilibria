@@ -75,6 +75,7 @@ export const defaultSettings: UserSettings = {
   hasSeenStartWelcome: false,
   lastCelebratedMilestone: 0,
   unlockedMilestones: [],
+  usedCelebrationImages: [],
   lastCelebrationImgIdx: -1,
   lastBackupDate: null,
   doomAlertEnabled: true,
@@ -146,6 +147,11 @@ export function migrateSettings(raw: unknown): UserSettings {
       ? Array.from(
           new Set(saved.unlockedMilestones.filter((m) => typeof m === 'number' && m > 0))
         ).sort((a, b) => a - b)
+      : [],
+    usedCelebrationImages: Array.isArray(saved.usedCelebrationImages)
+      ? Array.from(
+          new Set(saved.usedCelebrationImages.filter((idx) => typeof idx === 'number' && idx >= 0))
+        )
       : [],
     lastCelebrationImgIdx:
       typeof saved.lastCelebrationImgIdx === 'number' ? saved.lastCelebrationImgIdx : -1,

@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "UserSettings": {
+      "description": "User settings, productivity config, annual goals, and weight history",
+      "type": "object",
+      "properties": {
+        "currentWeight": { "type": "number" },
+        "targetWeight": { "type": "number" },
+        "initialWeight": { "type": "number" }
+      },
+      "required": ["currentWeight", "targetWeight", "initialWeight"]
+    },
+    "WeekData": {
+      "description": "Weekly log data and days",
+      "type": "object",
+      "properties": {
+        "weekStartDate": { "type": "string" },
+        "format": { "type": "string" }
+      },
+      "required": ["weekStartDate"]
+    }
+  },
+  "firestore": {
+    "databases": {
+      "default": {
+        "collections": {
+          "equilibra_userData": {
+            "schema": "UserSettings",
+            "description": "User settings and state document"
+          },
+          "equilibra_weeks": {
+            "schema": "WeekData",
+            "description": "Weekly records collection"
+          }
+        }
+      }
+    }
+  }
+}

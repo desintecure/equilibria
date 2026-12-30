@@ -139,17 +139,23 @@ export const BRAINROT_QUOTES: readonly string[] = [
   'Ninguém sai do doomscrolling descansada — só mais dispersa, agitada e atrasada no próprio plano. Corta o ciclo agora.',
 ];
 
-export function pickNextIndex(length: number, lastIdx: number): number {
-  if (length <= 1) return 0;
-  let next = Math.floor(Math.random() * length);
-  if (next === lastIdx) {
-    next = (lastIdx + 1) % length;
+export function getNextUniqueCelebrationImageIndex(
+  usedIndices: number[] = [],
+  totalImages: number = CELEBRATION_IMAGES.length
+): number {
+  const available: number[] = [];
+  for (let i = 0; i < totalImages; i++) {
+    if (!usedIndices.includes(i)) {
+      available.push(i);
+    }
   }
-  return next;
+
+  // If all images have been used, reset the pool and pick randomly
+  if (available.length === 0) {
+    return Math.floor(Math.random() * totalImages);
+  }
+
+  const randIdx = Math.floor(Math.random() * available.length);
+  return available[randIdx];
 }
 
-export function getNextSequentialIndex(length: number, lastIdx: number): number {
-  if (length <= 0) return 0;
-  if (lastIdx < 0 || lastIdx >= length) return 0;
-  return (lastIdx + 1) % length;
-}
