@@ -23,6 +23,7 @@ import {
   loadState,
   saveState,
 } from './utils/storage';
+import { loadCloudState, saveCloudState } from './utils/firebaseSync';
 import {
   BRAINROT_QUOTES,
   CELEBRATION_IMAGES,
@@ -58,6 +59,28 @@ export default function App() {
   const [weeksData, setWeeksData] = useState<Record<string, WeekData>>({});
   const [isCloudLoaded, setIsCloudLoaded] = useState<boolean>(false);
   const [isSyncingToCloud, setIsSyncingToCloud] = useState<boolean>(false);
+
+  // Celebration modal state
+  const [celebration, setCelebration] = useState<CelebrationState>({
+    isOpen: false,
+    milestone: 0,
+    isWelcome: false,
+    isTest: false,
+    imageIndex: 0,
+  });
+
+  // Doomscrolling alert modal state
+  const [doomModal, setDoomModal] = useState<{
+    isOpen: boolean;
+    dateStr: string | null;
+    quoteIndex: number;
+  }>({
+    isOpen: false,
+    dateStr: null,
+    quoteIndex: -1,
+  });
+  const lastBrainrotIdxRef = useRef<number>(-1);
+  const checkedWelcomeRef = useRef<boolean>(false);
 
   // Load from Firestore on mount (with localStorage fallback)
   useEffect(() => {
