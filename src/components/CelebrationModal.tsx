@@ -8,6 +8,7 @@ interface CelebrationModalProps {
   isWelcome?: boolean;
   isTest?: boolean;
   imageIndex: number;
+  customMessage?: string;
   onClose: () => void;
 }
 
@@ -28,6 +29,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
   isWelcome = false,
   isTest = false,
   imageIndex,
+  customMessage,
   onClose,
 }) => {
   // Start with .gif for maximum compatibility across mobile browsers while keeping exact .gifv list intact
@@ -57,7 +59,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
 
   if (!isOpen) return null;
 
-  const copy = getCelebrationCopy(milestone, isWelcome);
+  const copy = getCelebrationCopy(milestone, isWelcome, customMessage);
 
   const handleImgLoad = () => {
     setIsImgLoading(false);

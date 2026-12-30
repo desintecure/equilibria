@@ -1,11 +1,25 @@
-// Fotos dos membros do AHOF: preencha o campo `img` com a URL ou caminho de arquivo
-// (ex.: "/assets/membros/woongki.jpg") para exibir a foto real em círculo.
-// Enquanto `img` estiver vazio (""), o app exibe o emoji correspondente.
+// Fotos dos membros do AHOF com URL do Pinterest solicitada para o Woongki
 export const MEMBER_AVATARS = {
-  woongki: { name: 'Woongki', emoji: '🐤', img: '' },
-  chihen:  { name: 'Chihen',  emoji: '🐰', img: '' },
-  steven:  { name: 'Steven',  emoji: '🦊', img: '' },
-  jl:      { name: 'JL',      emoji: '🦌', img: '' },
+  woongki: {
+    name: 'Woongki',
+    emoji: '🐤',
+    img: '/assets/aistudio/085bfbb720c7c69c1a72f21f1fde674a_257b6095.jpg',
+  },
+  chihen:  {
+    name: 'Chihen',
+    emoji: '🐰',
+    img: '/assets/aistudio/f2592aadd758ce6064546ba9678a8b49__1__1a1741da.jpg',
+  },
+  steven:  {
+    name: 'Steven',
+    emoji: '🦊',
+    img: '/assets/aistudio/c05269a3863c5e5a90f117b15971bee9_bc8d42a1.jpg',
+  },
+  jl:      {
+    name: 'JL',
+    emoji: '🦌',
+    img: '/assets/aistudio/f2ff39199cce6685ca614a45c2292dde_540e6892.jpg',
+  },
 } as const;
 
 export type AhofMemberKey = keyof typeof MEMBER_AVATARS;
@@ -24,15 +38,13 @@ export interface FocusQuote {
   id: string;
   type: 'foco';
   text: string;
-  author: string | null; // null ou 'Lema' para lemas curtos próprios — nunca atribuir falsamente a autores reais
+  author: string | null;
   isMotto?: boolean;
   icon: 'zap' | 'target' | 'scroll';
 }
 
 export type UnifiedQuote = AhofQuote | FocusQuote;
 
-// ESTATUTOS TRAVADOS: PROIBIDO gerar, editar ou inventar qualquer outra frase de membro do AHOF.
-// Exclusivamente estas 5 frases exatas:
 export const AHOF_QUOTES: readonly AhofQuote[] = [
   {
     id: 'ahof-1',
@@ -71,8 +83,9 @@ export const AHOF_QUOTES: readonly AhofQuote[] = [
   },
 ];
 
-// Frases famosas reais (com autor verdadeiro) + lemas curtos diretos de disciplina (sem falsa atribuição)
+// Banco de dados expandido com mais de 50 frases brutais e diretas para sair da inércia
 export const FOCUS_QUOTES: readonly FocusQuote[] = [
+  // Clássicos e estoicos (1-12)
   {
     id: 'foco-1',
     type: 'foco',
@@ -157,7 +170,7 @@ export const FOCUS_QUOTES: readonly FocusQuote[] = [
     author: 'Platão',
     icon: 'zap',
   },
-  // Lemas diretos próprios (sem atribuição a autores reais)
+  // Frases brutais de choque e inércia (13-55)
   {
     id: 'foco-13',
     type: 'foco',
@@ -237,5 +250,237 @@ export const FOCUS_QUOTES: readonly FocusQuote[] = [
     author: null,
     isMotto: true,
     icon: 'zap',
+  },
+  {
+    id: 'foco-23',
+    type: 'foco',
+    text: 'Sua vida só muda quando a sua desculpa se torna inaceitável.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-24',
+    type: 'foco',
+    text: 'Você está a uma decisão de distância de uma vida totalmente diferente. Pare de procrastinar.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-25',
+    type: 'foco',
+    text: 'Ninguém vai vir te salvar. A pessoa que você espera que resolva sua vida é você mesma.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-26',
+    type: 'foco',
+    text: 'Cansaço físico passa com descanso. Arrependimento de tempo perdido te consome para sempre.',
+    author: null,
+    isMotto: true,
+    icon: 'scroll',
+  },
+  {
+    id: 'foco-27',
+    type: 'foco',
+    text: 'Quer reclamar da sua nota e do seu peso no espelho? Continuação igual vai gerar o mesmo resultado.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-28',
+    type: 'foco',
+    text: 'O seu eu do futuro está implorando para você fechar essa aba agora e estudar.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-29',
+    type: 'foco',
+    text: 'Ficar deitada sonhando com o sucesso enquanto o feed rola é pura ilusão.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-30',
+    type: 'foco',
+    text: 'A dor da disciplina é leve como uma pena. A dor do arrependimento pesa toneladas.',
+    author: null,
+    isMotto: true,
+    icon: 'scroll',
+  },
+  {
+    id: 'foco-31',
+    type: 'foco',
+    text: 'Chega de discursos motivacionais. Senta e faz o que tem que ser feito.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-32',
+    type: 'foco',
+    text: 'Seu cérebro vai tentar te convencer a deixar para amanhã. Não negocie com a sua fraqueza.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-33',
+    type: 'foco',
+    text: 'Cada vez que você cede ao feed, você rouba um pedaço da sua própria aprovação.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-34',
+    type: 'foco',
+    text: 'A sua concorrência não está dormindo nem no Twitter. E você?',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-35',
+    type: 'foco',
+    text: 'Não existe dia livre para quem ainda não construiu a própria liberdade.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-36',
+    type: 'foco',
+    text: 'Levanta dessa cadeira. O seu objetivo não vai se realizar sozinho.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-37',
+    type: 'foco',
+    text: 'O alívio de procrastinar dura segundos. A culpa dura o dia inteiro.',
+    author: null,
+    isMotto: true,
+    icon: 'scroll',
+  },
+  {
+    id: 'foco-38',
+    type: 'foco',
+    text: 'Pare de agir como se tivesse cem anos de vida sobrando para jogar no lixo.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-39',
+    type: 'foco',
+    text: 'A inércia é o túmulo de qualquer grande plano. Mova-se agora.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-40',
+    type: 'foco',
+    text: 'Dopamina barata é a armadilha dos fracos. Conquiste sua dopamina com esforço.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-41',
+    type: 'foco',
+    text: 'Você prometeu para si mesma que este ano seria diferente. Vai cumprir ou mentir de novo?',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-42',
+    type: 'foco',
+    text: 'Seu corpo e sua mente aguentam muito mais do que sua preguiça permite.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-43',
+    type: 'foco',
+    text: 'Aja como a pessoa que você quer ser, não como a pessoa que fica o dia todo rolando tela.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-44',
+    type: 'foco',
+    text: 'O sucesso é inevitável para quem recusa a opção de desistir.',
+    author: null,
+    isMotto: true,
+    icon: 'scroll',
+  },
+  {
+    id: 'foco-45',
+    type: 'foco',
+    text: 'Enquanto você reclama da falta de tempo, já perdeu três horas em redes sociais.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-46',
+    type: 'foco',
+    text: 'Menos desculpas, mais páginas lidas, mais exercícios feitos.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-47',
+    type: 'foco',
+    text: 'Sua meta não liga para o seu cansaço. Ela exige que você entregue.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-48',
+    type: 'foco',
+    text: 'Foco não é ter vontade de fazer; é fazer mesmo sem vontade nenhuma.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
+  },
+  {
+    id: 'foco-49',
+    type: 'foco',
+    text: 'A sua rotina de hoje é o reflexo exato de quem você será amanhã.',
+    author: null,
+    isMotto: true,
+    icon: 'scroll',
+  },
+  {
+    id: 'foco-50',
+    type: 'foco',
+    text: 'Chega de meio termo. Ou você assume o controle, ou continua na mesmice.',
+    author: null,
+    isMotto: true,
+    icon: 'zap',
+  },
+  {
+    id: 'foco-51',
+    type: 'foco',
+    text: 'Abra o livro agora. Cada minuto conta para a sua vitória.',
+    author: null,
+    isMotto: true,
+    icon: 'target',
   },
 ];

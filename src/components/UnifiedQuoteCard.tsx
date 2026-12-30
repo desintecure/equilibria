@@ -6,6 +6,7 @@ import {
   MEMBER_AVATARS,
   QuoteFilter,
   UnifiedQuote,
+  AhofQuote,
 } from '../data/quotes';
 
 interface UnifiedQuoteCardProps {
@@ -22,38 +23,40 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
 
   // Build playlist based on active filter and exact rotation rules
   const playlist = useMemo<UnifiedQuote[]>(() => {
+    let list: UnifiedQuote[] = [];
     if (filter === 'foco') {
-      return [...FOCUS_QUOTES];
-    }
-    if (filter === 'ahof') {
-      return [...AHOF_QUOTES];
-    }
-
-    // Filter === 'todas':
-    // - Se Estudo ou Treino do dia estiverem pendentes ou "Não fiz", alternar entre
-    //   as frases do AHOF compatíveis com a pendência e as frases famosas de foco.
-    // - Se ambos já estiverem concluídos no dia, exibir normalmente as frases de foco.
-    const matchingAhof = AHOF_QUOTES.filter(
-      (q) =>
-        (q.trigger === 'estudo' && studyPending) ||
-        (q.trigger === 'treino' && workoutPending)
-    );
-
-    if (matchingAhof.length === 0) {
-      return [...FOCUS_QUOTES];
-    }
-
-    const interleaved: UnifiedQuote[] = [];
-    const maxLen = Math.max(matchingAhof.length, FOCUS_QUOTES.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (matchingAhof[i % matchingAhof.length] && i < matchingAhof.length * 4) {
-        interleaved.push(matchingAhof[i % matchingAhof.length]);
-      }
-      if (i < FOCUS_QUOTES.length) {
-        interleaved.push(FOCUS_QUOTES[i]);
+      list = [...FOCUS_QUOTES];
+    } else if (filter === 'ahof') {
+      list = [...AHOF_QUOTES];
+    } else {
+      const matchingAhof = AHOF_QUOTES.filter(
+        (q) =>
+          (q.trigger === 'estudo' && studyPending) ||
+          (q.trigger === 'treino' && workoutPending)
+      );
+      if (matchingAhof.length === 0) {
+        list = [...FOCUS_QUOTES];
+      } else {
+        const interleaved: UnifiedQuote[] = [];
+        const maxLen = Math.max(matchingAhof.length, FOCUS_QUOTES.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (matchingAhof[i % matchingAhof.length] && i < matchingAhof.length * 4) {
+            interleaved.push(matchingAhof[i % matchingAhof.length]);
+          }
+          if (i < FOCUS_QUOTES.length) {
+            interleaved.push(FOCUS_QUOTES[i]);
+          }
+        }
+        list = interleaved;
       }
     }
-    return interleaved;
+    // Fisher-Yates shuffle for random order
+    const shuffled = [...list];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
   }, [filter, studyPending, workoutPending]);
 
   const safeIndex = playlist.length > 0 ? index % playlist.length : 0;
@@ -70,7 +73,7 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
 
   const renderAvatar = () => {
     if (currentQuote.type === 'ahof') {
-      const member = MEMBER_AVATARS[currentQuote.member];
+      const member = MEMBER_AVATARS[(currentQuote as AhofQuote).member] as { name: string; emoji: string; img: string };
       return (
         <div
           className="w-[52px] h-[52px] shrink-0 rounded-full border-2 border-[#cde1ff] bg-[#e6f0ff] flex items-center justify-center overflow-hidden shadow-xs"

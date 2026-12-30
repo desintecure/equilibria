@@ -122,6 +122,7 @@ export interface UserSettings {
   // Celebration, doomscrolling alert, and backup meta fields (all optional for safe migration)
   hasSeenStartWelcome?: boolean;
   lastCelebratedMilestone?: number;
+  lastCelebratedChecklistDate?: string;
   unlockedMilestones?: number[];
   usedCelebrationImages?: number[];
   lastCelebrationImgIdx?: number;

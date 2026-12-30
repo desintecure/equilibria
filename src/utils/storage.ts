@@ -74,6 +74,7 @@ export const defaultSettings: UserSettings = {
   },
   hasSeenStartWelcome: false,
   lastCelebratedMilestone: 0,
+  lastCelebratedChecklistDate: undefined,
   unlockedMilestones: [],
   usedCelebrationImages: [],
   lastCelebrationImgIdx: -1,
@@ -143,6 +144,10 @@ export function migrateSettings(raw: unknown): UserSettings {
       saved.lastCelebratedMilestone >= 0
         ? saved.lastCelebratedMilestone
         : 0,
+    lastCelebratedChecklistDate:
+      typeof saved.lastCelebratedChecklistDate === 'string'
+        ? saved.lastCelebratedChecklistDate
+        : undefined,
     unlockedMilestones: Array.isArray(saved.unlockedMilestones)
       ? Array.from(
           new Set(saved.unlockedMilestones.filter((m) => typeof m === 'number' && m > 0))

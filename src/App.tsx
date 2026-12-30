@@ -15,6 +15,7 @@ import {
   getDayDataSafe,
   getProductiveStreak,
   hasAnyLoggedData,
+  evaluateDayProductivity,
 } from './utils/productivity';
 import {
   AppState,
@@ -27,6 +28,7 @@ import { loadCloudState, saveCloudState } from './utils/firebaseSync';
 import {
   BRAINROT_QUOTES,
   CELEBRATION_IMAGES,
+  CELEBRATION_MESSAGES,
   getAchievedMilestone,
   getNextUniqueCelebrationImageIndex,
 } from './data/celebrations';
@@ -46,6 +48,7 @@ interface CelebrationState {
   isWelcome: boolean;
   isTest: boolean;
   imageIndex: number;
+  customMessage?: string;
 }
 
 export default function App() {
@@ -203,6 +206,51 @@ export default function App() {
     settings.lastCelebratedMilestone,
     settings.usedCelebrationImages,
     celebration.isOpen,
+  ]);
+
+  // Trigger celebration modal whenever today reaches 4/6 items for the first time today
+  useEffect(() => {
+    if (celebration.isOpen) return;
+    const todayDay = getDayDataSafe(weeksData, todayStr, settings);
+    const summary = evaluateDayProductivity(
+      todayDay,
+      settings.productivityCfg?.minPillarsForProductiveDay || 1
+    );
+
+    if (
+      summary.checklistDone >= 4 &&
+      settings.lastCelebratedChecklistDate !== todayStr
+    ) {
+      const used = settings.usedCelebrationImages || [];
+      const nextImg = getNextUniqueCelebrationImageIndex(used);
+      const updatedUsed = used.includes(nextImg) ? used : [...used, nextImg];
+
+      const randMsgIdx = Math.floor(Math.random() * CELEBRATION_MESSAGES.length);
+      const selectedMessage = CELEBRATION_MESSAGES[randMsgIdx];
+
+      setSettings((prev) => ({
+        ...prev,
+        lastCelebratedChecklistDate: todayStr,
+        usedCelebrationImages: updatedUsed,
+        lastCelebrationImgIdx: nextImg,
+      }));
+
+      setCelebration({
+        isOpen: true,
+        milestone: summary.checklistDone,
+        isWelcome: false,
+        isTest: false,
+        imageIndex: nextImg,
+        customMessage: selectedMessage,
+      });
+    }
+  }, [
+    weeksData,
+    todayStr,
+    settings.lastCelebratedChecklistDate,
+    settings.usedCelebrationImages,
+    celebration.isOpen,
+    settings.productivityCfg?.minPillarsForProductiveDay,
   ]);
 
   const handleCloseCelebration = () => {
@@ -559,6 +607,7 @@ export default function App() {
         isWelcome={celebration.isWelcome}
         isTest={celebration.isTest}
         imageIndex={celebration.imageIndex}
+        customMessage={celebration.customMessage}
         onClose={handleCloseCelebration}
       />
 

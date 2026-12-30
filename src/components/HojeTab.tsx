@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   DayData,
   WeekData,
@@ -10,6 +10,7 @@ import {
   getRealityCheckStats,
 } from '../utils/productivity';
 import { formatDateStr, formatFriendlyDate } from '../utils/calculator';
+import { BRUTAL_REALITY_QUOTES } from '../data/celebrations';
 import { UnifiedQuoteCard } from './UnifiedQuoteCard';
 import { DailyChecklist } from './DailyChecklist';
 import { AlertTriangle, BookOpen, Dumbbell } from 'lucide-react';
@@ -62,6 +63,13 @@ export const HojeTab: React.FC<HojeTabProps> = ({
 
   const todayFormatted = formatFriendlyDate(new Date(todayStr + 'T00:00:00'));
 
+  const brutalAlertMessage = useMemo(() => {
+    const quotes = BRUTAL_REALITY_QUOTES;
+    const idx = Math.floor(Math.random() * quotes.length);
+    const template = quotes[idx] || quotes[0];
+    return template.replace(/\{z\}/g, String(consecutiveZeroDays));
+  }, [consecutiveZeroDays]);
+
   return (
     <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
       {/* Reality check coral alert when consecutive previous zeroed days >= threshold */}
@@ -76,7 +84,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
                 Choque de realidade · {consecutiveZeroDays} dias seguidos no zero
               </p>
               <p className="text-xs font-bold text-[#7d1f32] mt-1 leading-snug">
-                Você completou {consecutiveZeroDays} dias anteriores sem bater um dia produtivo (mínimo 4/6 itens) e está entrando no {consecutiveZeroDays + 1}º dia. Ficar parada o dia todo no Twitter não traz aprovação, CNH, inglês nem resultado no peso. Fecha o feed e executa hoje.
+                {brutalAlertMessage}
               </p>
             </div>
           </div>
