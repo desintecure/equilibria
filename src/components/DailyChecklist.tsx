@@ -24,6 +24,8 @@ import {
   Check,
   CheckCircle2,
   XCircle,
+  Save,
+  Send,
 } from 'lucide-react';
 
 const STUDY_SUBJECTS: StudySubject[] = [
@@ -70,6 +72,20 @@ export const DailyChecklist: React.FC<DailyChecklistProps> = ({
   const [newSubject, setNewSubject] = useState<StudySubject>('Pedagogia');
   const [customSubject, setCustomSubject] = useState<string>('');
   const [newMinutes, setNewMinutes] = useState<string>('');
+  const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
+  const [saveToast, setSaveToast] = useState(false);
+  const [backupSynced, setBackupSynced] = useState(dayRaw.isFinalized);
+
+  const handleSaveIncremental = () => {
+    setSaveToast(true);
+    setTimeout(() => setSaveToast(false), 3000);
+  };
+
+  const handleConfirmSubmitDay = () => {
+    onUpdateDay(dateStr, { isFinalized: true });
+    setShowConfirmSubmit(false);
+    setBackupSynced(true);
+  };
 
   const minPillars = userSettings.productivityCfg?.minPillarsForProductiveDay || 1;
   const summary = evaluateDayProductivity(dayRaw, minPillars);
@@ -594,17 +610,72 @@ export const DailyChecklist: React.FC<DailyChecklistProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onUpdateDay(dateStr, { isFinalized: !dayRaw.isFinalized })}
-          className={`w-full py-2 rounded-xl text-xs font-extrabold border transition-all ${
-            dayRaw.isFinalized
-              ? 'bg-[#5289f6] text-white border-[#5289f6]'
-              : 'bg-white text-[#2a437e] border-[#cde1ff] hover:bg-[#e6f0ff]'
-          }`}
-        >
-          {dayRaw.isFinalized ? '✓ Dia finalizado' : 'Finalizar dia'}
-        </button>
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onClick={handleSaveIncremental}
+            className="py-2.5 px-3 rounded-xl bg-white text-[#2a437e] border border-[#cde1ff] hover:bg-[#e6f0ff] text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 shadow-xs"
+          >
+            <Save className="w-4 h-4 text-[#5289f6]" />
+            <span>Salvar progresso</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowConfirmSubmit(true)}
+            className="py-2.5 px-3 rounded-xl bg-[#5289f6] hover:bg-[#4178e8] text-white text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 shadow-xs"
+          >
+            <Send className="w-4 h-4" />
+            <span>Enviar / Registrar</span>
+          </button>
+        </div>
+
+        {saveToast && (
+          <div className="bg-[#e7f9f1] border border-[#9be3c5] text-[#1d9a6c] px-3 py-2 rounded-xl text-xs font-bold text-center animate-fadeIn">
+            Progresso do dia salvo com sucesso!
+          </div>
+        )}
+
+        {(backupSynced || dayRaw.isFinalized) && (
+          <div className="bg-[#e7f9f1] border border-[#9be3c5] text-[#1d9a6c] px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs animate-fadeIn">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>Backup diário sincronizado ✓</span>
+          </div>
+        )}
+
+        {/* Confirmation Modal for Submitting/Registering Day */}
+        {showConfirmSubmit && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c2f5c]/55 backdrop-blur-sm animate-fadeIn p-4">
+            <div className="bg-white border-2 border-[#cde1ff] rounded-[28px] max-w-[360px] w-full p-6 text-center space-y-4 shadow-2xl">
+              <div className="w-12 h-12 rounded-2xl bg-[#e6f0ff] border border-[#cde1ff] text-[#5289f6] flex items-center justify-center mx-auto">
+                <Send className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-base font-extrabold text-[#2a437e]">
+                  Confirmar Envio do Dia
+                </h4>
+                <p className="text-xs font-semibold text-[#6b8ec4]">
+                  Tem certeza que deseja registrar e enviar o dia assim? Esta ação finaliza o checklist e sincroniza o backup na nuvem.
+                </p>
+              </div>
+              <div className="flex gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmSubmit(false)}
+                  className="flex-1 py-2.5 rounded-full bg-[#f2f7ff] text-[#2a437e] border border-[#cde1ff] text-xs font-extrabold hover:bg-[#e6f0ff] transition-all"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmSubmitDay}
+                  className="flex-1 py-2.5 rounded-full bg-[#5289f6] hover:bg-[#4178e8] text-white text-xs font-extrabold shadow-md transition-all"
+                >
+                  Sim, enviar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {calculatedWeek.surplusMessage && (

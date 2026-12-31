@@ -16,7 +16,6 @@ import {
   getDayDataSafe,
   evaluateDayProductivity,
 } from '../utils/productivity';
-import { DailyChecklist } from './DailyChecklist';
 import { ChevronLeft, ChevronRight, Award, Dumbbell, Check } from 'lucide-react';
 
 interface AgendaTabProps {
@@ -107,10 +106,6 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
     onSelectDate(todayStr);
   };
 
-  const selectedDayRaw = getDayDataSafe(weeksData, selectedDate, userSettings);
-  const selectedCalcDay =
-    activeCalcWeek.days[selectedDate] || Object.values(activeCalcWeek.days)[0];
-
   const year = currentMonthDate.getFullYear();
   const month = currentMonthDate.getMonth();
   const firstDayOfMonth = new Date(year, month, 1);
@@ -142,8 +137,74 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
     return cache;
   }, [year, month, totalDaysInMonth, weeksData, userSettings]);
 
+  // Calculate month statistics (count of days in month where checklist >= 4/6)
+  const monthStats = useMemo(() => {
+    let monthElapsed = 0;
+    let productiveCount = 0;
+    const nowStr = formatDateStr(new Date());
+    for (let dayNum = 1; dayNum <= totalDaysInMonth; dayNum++) {
+      const dObj = new Date(year, month, dayNum);
+      const dStr = formatDateStr(dObj);
+      if (dStr <= nowStr) {
+        monthElapsed++;
+        const raw = getDayDataSafe(weeksData, dStr, userSettings);
+        const prod = evaluateDayProductivity(raw, minPillars);
+        if (prod.isProductive) {
+          productiveCount++;
+        }
+      }
+    }
+    const rate = monthElapsed > 0 ? Math.round((productiveCount / monthElapsed) * 100) : 0;
+    return { monthElapsed, productiveCount, rate };
+  }, [year, month, totalDaysInMonth, weeksData, userSettings, minPillars, todayStr]);
+
+  // Calculate week statistics (count of days in selected week where checklist >= 4/6)
+  const weekStats = useMemo(() => {
+    let weekElapsed = 0;
+    let productiveCount = 0;
+    const nowStr = formatDateStr(new Date());
+    Object.values(activeCalcWeek.days).forEach((dCalc) => {
+      if (dCalc.dateStr <= nowStr) {
+        weekElapsed++;
+        const raw = getDayDataSafe(weeksData, dCalc.dateStr, userSettings);
+        const prod = evaluateDayProductivity(raw, minPillars);
+        if (prod.isProductive) {
+          productiveCount++;
+        }
+      }
+    });
+    return { weekElapsed, productiveCount };
+  }, [activeCalcWeek, weeksData, userSettings, minPillars, todayStr]);
+
   return (
     <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
+      {/* Weekly & Monthly Summary Cards */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="app-card p-3.5 space-y-1">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+            Resumo da Semana
+          </p>
+          <p className={`text-xl font-extrabold ${weekStats.productiveCount >= 4 ? 'text-[#1d9a6c]' : 'text-[#d94b64]'}`}>
+            {weekStats.productiveCount}/6 <span className="text-xs font-bold text-[#6b8ec4]">dias</span>
+          </p>
+          <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            Meta de 6 dias produtivos
+          </p>
+        </div>
+
+        <div className="app-card p-3.5 space-y-1">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+            Resumo do Mês
+          </p>
+          <p className={`text-xl font-extrabold ${monthStats.productiveCount >= 15 ? 'text-[#1d9a6c]' : 'text-[#d94b64]'}`}>
+            {monthStats.productiveCount} <span className="text-xs font-bold text-[#6b8ec4]">dias produtivos</span>
+          </p>
+          <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            {monthStats.productiveCount >= 15 ? 'Ritmo forte!' : 'Meta: 15+ dias'}
+          </p>
+        </div>
+      </div>
+
       {/* Switcher & Header Controls */}
       <div className="app-card p-4 space-y-3">
         <div className="flex items-center justify-between">
@@ -301,7 +362,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-bold text-[#6b8ec4]">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#e7f9f1] border border-[#9be3c5]" />
-                Produtivo
+                Produtivo (4/6)
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#ffe8ec] border border-[#f7bcc8]" />
@@ -331,10 +392,8 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
               const isZeroed = isPast && !prod.isProductive && !prod.caloriesLogged;
 
               return (
-                <button
+                <div
                   key={dayCalc.dateStr}
-                  type="button"
-                  onClick={() => onSelectDate(dayCalc.dateStr)}
                   className={`w-full p-3 rounded-2xl flex items-center justify-between gap-2 transition-all border text-left ${
                     isSelected
                       ? 'border-[#5289f6] bg-[#e6f0ff]'
@@ -378,28 +437,12 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                   >
                     {prod.checklistDone}/6
                   </span>
-                </button>
+                </div>
               );
             })}
           </div>
         )}
       </div>
-
-      {/* Full Daily Checklist reused from Hoje */}
-      <DailyChecklist
-        dateStr={selectedDate}
-        dayRaw={selectedDayRaw}
-        dayCalc={selectedCalcDay}
-        calculatedWeek={activeCalcWeek}
-        userSettings={userSettings}
-        onUpdateDay={onUpdateDay}
-        onToggleFreeDay={onToggleFreeDay}
-        onEnableWeekendWorkout={() => onEnableWeekendWorkout(selectedMondayStr)}
-        onDoomscrollingFallen={onDoomscrollingFallen}
-        showMoveFreeDayWarning={showMoveFreeDayWarning}
-        onCancelMoveFreeDay={onCancelMoveFreeDay}
-        onConfirmMoveFreeDay={onConfirmMoveFreeDay}
-      />
     </div>
   );
 };

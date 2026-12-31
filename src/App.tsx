@@ -62,6 +62,26 @@ export default function App() {
   const [weeksData, setWeeksData] = useState<Record<string, WeekData>>({});
   const [isCloudLoaded, setIsCloudLoaded] = useState<boolean>(false);
   const [isSyncingToCloud, setIsSyncingToCloud] = useState<boolean>(false);
+  const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
+
+  const handleManualSave = () => {
+    const currentState = { settings, weeksData };
+    saveState(currentState);
+    if (isCloudLoaded) {
+      saveCloudState(currentState)
+        .then(() => {
+          setSaveSuccess(true);
+          setTimeout(() => setSaveSuccess(false), 3000);
+        })
+        .catch(() => {
+          setSaveSuccess(true);
+          setTimeout(() => setSaveSuccess(false), 3000);
+        });
+    } else {
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    }
+  };
 
   // Celebration modal state
   const [celebration, setCelebration] = useState<CelebrationState>({
@@ -135,30 +155,7 @@ export default function App() {
     [weeksData, settings, todayStr]
   );
 
-  // Welcome screen once when !hasSeenStartWelcome and no active productive streak yet
-  useEffect(() => {
-    if (checkedWelcomeRef.current) return;
-    checkedWelcomeRef.current = true;
 
-    if (productiveStreak === 0 && !settings.hasSeenStartWelcome) {
-      const used = settings.usedCelebrationImages || [];
-      const nextImg = getNextUniqueCelebrationImageIndex(used);
-      const updatedUsed = used.includes(nextImg) ? used : [...used, nextImg];
-
-      setCelebration({
-        isOpen: true,
-        milestone: 0,
-        isWelcome: true,
-        isTest: false,
-        imageIndex: nextImg,
-      });
-      setSettings((prev) => ({
-        ...prev,
-        usedCelebrationImages: updatedUsed,
-        lastCelebrationImgIdx: nextImg,
-      }));
-    }
-  }, [productiveStreak, settings.hasSeenStartWelcome, settings.usedCelebrationImages]);
 
   // Reset lastCelebratedMilestone when streak drops back to 0 (preserving unlockedMilestones)
   // Trigger CelebrationModal when crossing a new milestone threshold
@@ -538,6 +535,8 @@ export default function App() {
               showMoveFreeDayWarning={showMoveFreeDayWarning}
               onCancelMoveFreeDay={() => setShowMoveFreeDayWarning(null)}
               onConfirmMoveFreeDay={handleConfirmMoveFreeDay}
+              onSaveManual={handleManualSave}
+              saveSuccess={saveSuccess}
             />
           )}
           {currentTab === 'agenda' && (

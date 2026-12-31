@@ -78,25 +78,36 @@ export interface ProductivityConfig {
   alertAfterZeroDays: number; // default: 3 complete previous zeroed days
 }
 
+export interface GoalSubtask {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
 export interface AnnualGoals {
   english: {
     status: EnglishGoalStatus;
     note: string;
+    subtasks?: GoalSubtask[];
   };
   concurso: {
     status: ConcursoGoalStatus;
     note: string;
+    subtasks?: GoalSubtask[];
   };
   cnh: {
     stagesCompleted: CnhStage[];
     note: string;
+    subtasks?: GoalSubtask[];
   };
   doomscrolling: {
     note: string;
+    subtasks?: GoalSubtask[];
   };
   books: {
     count: number;
     titles: string;
+    bookList?: Array<{ id: string; title: string; completed: boolean }>;
   };
 }
 

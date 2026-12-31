@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   UserSettings,
   WeekData,
@@ -45,6 +45,96 @@ const CNH_STAGES: CnhStage[] = [
   'Aprovada',
 ];
 
+const GoalSubtaskWidget: React.FC<{
+  subtasks: Array<{ id: string; title: string; completed: boolean }>;
+  onAdd: (title: string) => void;
+  onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
+  placeholder?: string;
+}> = ({ subtasks = [], onAdd, onToggle, onDelete, placeholder = 'Adicionar tarefa...' }) => {
+  const [inputVal, setInputVal] = useState('');
+
+  const handleAdd = () => {
+    if (!inputVal.trim()) return;
+    onAdd(inputVal.trim());
+    setInputVal('');
+  };
+
+  return (
+    <div className="space-y-2 pt-1">
+      <div className="flex gap-2">
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={inputVal}
+          onChange={(e) => setInputVal(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleAdd();
+            }
+          }}
+          className="flex-1 min-w-0 bg-white border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+        />
+        <button
+          type="button"
+          onClick={handleAdd}
+          className="px-3.5 py-2 rounded-xl bg-[#5289f6] text-white text-xs font-extrabold hover:bg-[#4178e8] shrink-0 shadow-xs transition-all flex items-center gap-1"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>Adicionar</span>
+        </button>
+      </div>
+
+      <div className="bg-white/80 border border-[#cde1ff] rounded-2xl p-2.5 space-y-1.5">
+        <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+          Tarefas / Checklist ({subtasks.length})
+        </p>
+        {subtasks.length === 0 ? (
+          <p className="text-xs font-medium text-[#6b8ec4] italic py-0.5 text-center">
+            Nenhuma tarefa adicionada ainda.
+          </p>
+        ) : (
+          <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
+            {subtasks.map((task) => (
+              <div
+                key={task.id}
+                className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff]/70 rounded-xl px-3 py-1.5 text-xs"
+              >
+                <label className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={task.completed}
+                    onChange={() => onToggle(task.id)}
+                    className="w-4 h-4 rounded text-[#5289f6] focus:ring-[#5289f6] cursor-pointer"
+                  />
+                  <span
+                    className={`font-bold truncate ${
+                      task.completed
+                        ? 'line-through text-[#6b8ec4]'
+                        : 'text-[#2a437e]'
+                    }`}
+                  >
+                    {task.title}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => onDelete(task.id)}
+                  className="text-[#6b8ec4] hover:text-[#d94b64] px-1.5 py-0.5 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
+                  title="Excluir tarefa"
+                >
+                  Excluir
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 interface ObjetivosTabProps {
   userSettings: UserSettings;
   weeksData: Record<string, WeekData>;
@@ -60,6 +150,90 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
 }) => {
   const goals = userSettings.annualGoals;
   const doomStats = getDoomscrollingStats(weeksData, userSettings);
+
+  const [newBookTitle, setNewBookTitle] = useState('');
+  const bookList = goals.books.bookList || [];
+
+  const handleAddBook = () => {
+    if (!newBookTitle.trim()) return;
+    const item = {
+      id: Date.now().toString(),
+      title: newBookTitle.trim(),
+      completed: true,
+    };
+    const updatedList = [...bookList, item];
+    const newCompletedCount = updatedList.filter((b) => b.completed).length;
+    updateGoals({
+      books: {
+        ...goals.books,
+        count: newCompletedCount,
+        bookList: updatedList,
+      },
+    });
+    setNewBookTitle('');
+  };
+
+  const handleToggleBook = (id: string) => {
+    const updatedList = bookList.map((b) =>
+      b.id === id ? { ...b, completed: !b.completed } : b
+    );
+    const newCompletedCount = updatedList.filter((b) => b.completed).length;
+    updateGoals({
+      books: {
+        ...goals.books,
+        count: newCompletedCount,
+        bookList: updatedList,
+      },
+    });
+  };
+
+  const handleDeleteBook = (id: string) => {
+    const updatedList = bookList.filter((b) => b.id !== id);
+    const newCompletedCount = updatedList.filter((b) => b.completed).length;
+    updateGoals({
+      books: {
+        ...goals.books,
+        count: newCompletedCount,
+        bookList: updatedList,
+      },
+    });
+  };
+
+  const handleAddSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', title: string) => {
+    const currentGoal = goals[goalKey];
+    const subtasks = currentGoal.subtasks || [];
+    const newItem = { id: Date.now().toString(), title, completed: true };
+    updateGoals({
+      [goalKey]: {
+        ...currentGoal,
+        subtasks: [...subtasks, newItem],
+      },
+    });
+  };
+
+  const handleToggleSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', id: string) => {
+    const currentGoal = goals[goalKey];
+    const subtasks = currentGoal.subtasks || [];
+    const updated = subtasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+    updateGoals({
+      [goalKey]: {
+        ...currentGoal,
+        subtasks: updated,
+      },
+    });
+  };
+
+  const handleDeleteSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', id: string) => {
+    const currentGoal = goals[goalKey];
+    const subtasks = currentGoal.subtasks || [];
+    const updated = subtasks.filter((t) => t.id !== id);
+    updateGoals({
+      [goalKey]: {
+        ...currentGoal,
+        subtasks: updated,
+      },
+    });
+  };
 
   const updateGoals = (partial: Partial<UserSettings['annualGoals']>) => {
     onUpdateSettings({
@@ -179,6 +353,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           }
           className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
         />
+
+        <GoalSubtaskWidget
+          subtasks={goals.english.subtasks || []}
+          onAdd={(title) => handleAddSubtask('english', title)}
+          onToggle={(id) => handleToggleSubtask('english', id)}
+          onDelete={(id) => handleDeleteSubtask('english', id)}
+          placeholder="Adicionar tarefa de inglês..."
+        />
       </div>
 
       {/* 2. Concurso público */}
@@ -229,6 +411,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
             updateGoals({ concurso: { ...goals.concurso, note: e.target.value } })
           }
           className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+        />
+
+        <GoalSubtaskWidget
+          subtasks={goals.concurso.subtasks || []}
+          onAdd={(title) => handleAddSubtask('concurso', title)}
+          onToggle={(id) => handleToggleSubtask('concurso', id)}
+          onDelete={(id) => handleDeleteSubtask('concurso', id)}
+          placeholder="Adicionar tarefa do concurso..."
         />
       </div>
 
@@ -284,6 +474,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           value={goals.cnh.note}
           onChange={(e) => updateGoals({ cnh: { ...goals.cnh, note: e.target.value } })}
           className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+        />
+
+        <GoalSubtaskWidget
+          subtasks={goals.cnh.subtasks || []}
+          onAdd={(title) => handleAddSubtask('cnh', title)}
+          onToggle={(id) => handleToggleSubtask('cnh', id)}
+          onDelete={(id) => handleDeleteSubtask('cnh', id)}
+          placeholder="Adicionar tarefa da CNH..."
         />
       </div>
 
@@ -346,6 +544,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
             updateGoals({ doomscrolling: { ...goals.doomscrolling, note: e.target.value } })
           }
           className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+        />
+
+        <GoalSubtaskWidget
+          subtasks={goals.doomscrolling.subtasks || []}
+          onAdd={(title) => handleAddSubtask('doomscrolling', title)}
+          onToggle={(id) => handleToggleSubtask('doomscrolling', id)}
+          onDelete={(id) => handleDeleteSubtask('doomscrolling', id)}
+          placeholder="Adicionar meta anti-doomscrolling..."
         />
       </div>
 
@@ -465,15 +671,78 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           </div>
         </div>
 
-        <textarea
-          rows={2}
-          placeholder="Títulos lidos (opcional, um por linha ou separados por vírgula)"
-          value={goals.books.titles}
-          onChange={(e) =>
-            updateGoals({ books: { ...goals.books, titles: e.target.value } })
-          }
-          className="w-full min-w-0 bg-white/90 border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6] resize-none"
-        />
+        {/* Book checklist input & persistent list */}
+        <div className="space-y-2.5 pt-1">
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Digite o nome do livro..."
+              value={newBookTitle}
+              onChange={(e) => setNewBookTitle(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleAddBook();
+                }
+              }}
+              className="flex-1 min-w-0 bg-white border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+            />
+            <button
+              type="button"
+              onClick={handleAddBook}
+              className="px-3.5 py-2 rounded-xl bg-[#5289f6] text-white text-xs font-extrabold hover:bg-[#4178e8] shrink-0 shadow-xs transition-all flex items-center gap-1"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Adicionar</span>
+            </button>
+          </div>
+
+          <div className="bg-white/90 border border-[#cde1ff] rounded-2xl p-3 space-y-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+              Lista de Livros ({bookList.length})
+            </p>
+            {bookList.length === 0 ? (
+              <p className="text-xs font-medium text-[#6b8ec4] italic py-1 text-center">
+                Nenhum livro cadastrado ainda. Adicione acima!
+              </p>
+            ) : (
+              <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                {bookList.map((book) => (
+                  <div
+                    key={book.id}
+                    className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff]/70 rounded-xl px-3 py-2 text-xs"
+                  >
+                    <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={book.completed}
+                        onChange={() => handleToggleBook(book.id)}
+                        className="w-4 h-4 rounded text-[#5289f6] focus:ring-[#5289f6] cursor-pointer"
+                      />
+                      <span
+                        className={`font-bold truncate ${
+                          book.completed
+                            ? 'line-through text-[#6b8ec4]'
+                            : 'text-[#2a437e]'
+                        }`}
+                      >
+                        {book.title}
+                      </span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteBook(book.id)}
+                      className="text-[#6b8ec4] hover:text-[#d94b64] px-2 py-1 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
+                      title="Excluir livro"
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* 6. Reach the 70s kg (synced automatically with Peso tab) */}

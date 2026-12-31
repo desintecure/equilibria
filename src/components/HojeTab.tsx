@@ -13,7 +13,7 @@ import { formatDateStr, formatFriendlyDate } from '../utils/calculator';
 import { BRUTAL_REALITY_QUOTES } from '../data/celebrations';
 import { UnifiedQuoteCard } from './UnifiedQuoteCard';
 import { DailyChecklist } from './DailyChecklist';
-import { AlertTriangle, BookOpen, Dumbbell } from 'lucide-react';
+import { AlertTriangle, BookOpen, Dumbbell, Save, CheckCircle2 } from 'lucide-react';
 
 interface HojeTabProps {
   todayStr: string;
@@ -27,6 +27,8 @@ interface HojeTabProps {
   showMoveFreeDayWarning: string | null;
   onCancelMoveFreeDay: () => void;
   onConfirmMoveFreeDay: (dateStr: string) => void;
+  onSaveManual?: () => void;
+  saveSuccess?: boolean;
 }
 
 export const HojeTab: React.FC<HojeTabProps> = ({
@@ -41,6 +43,8 @@ export const HojeTab: React.FC<HojeTabProps> = ({
   showMoveFreeDayWarning,
   onCancelMoveFreeDay,
   onConfirmMoveFreeDay,
+  onSaveManual,
+  saveSuccess,
 }) => {
   const todayDay = getDayDataSafe(weeksData, todayStr, userSettings);
   const todayCalc =
@@ -144,7 +148,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
         workoutPending={workoutPending}
       />
 
-      {/* Full Daily Checklist (reused in Agenda) */}
+      {/* Full Daily Checklist */}
       <DailyChecklist
         dateStr={todayStr}
         dayRaw={todayDay}
@@ -160,6 +164,33 @@ export const HojeTab: React.FC<HojeTabProps> = ({
         onConfirmMoveFreeDay={onConfirmMoveFreeDay}
         compactHeader
       />
+
+      {/* Manual Save Footer Button */}
+      {onSaveManual && (
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={onSaveManual}
+            className={`w-full py-3.5 px-4 rounded-2xl border text-xs font-extrabold transition-all shadow-md flex items-center justify-center gap-2 ${
+              saveSuccess
+                ? 'bg-[#e7f9f1] text-[#1d9a6c] border-[#9be3c5]'
+                : 'bg-gradient-to-r from-[#5289f6] to-[#3f78ee] hover:from-[#4178e8] hover:to-[#3368d6] text-white border-transparent'
+            }`}
+          >
+            {saveSuccess ? (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Progresso salvo com sucesso!</span>
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                <span>Salvar progresso</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </div>
   );
 };

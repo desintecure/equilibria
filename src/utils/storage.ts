@@ -114,20 +114,32 @@ export function migrateSettings(raw: unknown): UserSettings {
         status:
           saved.annualGoals?.english?.status || defaultSettings.annualGoals.english.status,
         note: saved.annualGoals?.english?.note ?? '',
+        subtasks: Array.isArray(saved.annualGoals?.english?.subtasks)
+          ? saved.annualGoals.english.subtasks
+          : [],
       },
       concurso: {
         status:
           saved.annualGoals?.concurso?.status || defaultSettings.annualGoals.concurso.status,
         note: saved.annualGoals?.concurso?.note ?? '',
+        subtasks: Array.isArray(saved.annualGoals?.concurso?.subtasks)
+          ? saved.annualGoals.concurso.subtasks
+          : [],
       },
       cnh: {
         stagesCompleted: Array.isArray(saved.annualGoals?.cnh?.stagesCompleted)
           ? saved.annualGoals!.cnh!.stagesCompleted
           : [],
         note: saved.annualGoals?.cnh?.note ?? '',
+        subtasks: Array.isArray(saved.annualGoals?.cnh?.subtasks)
+          ? saved.annualGoals.cnh.subtasks
+          : [],
       },
       doomscrolling: {
         note: saved.annualGoals?.doomscrolling?.note ?? '',
+        subtasks: Array.isArray(saved.annualGoals?.doomscrolling?.subtasks)
+          ? saved.annualGoals.doomscrolling.subtasks
+          : [],
       },
       books: {
         count:
@@ -135,6 +147,9 @@ export function migrateSettings(raw: unknown): UserSettings {
             ? saved.annualGoals.books.count
             : 0,
         titles: saved.annualGoals?.books?.titles ?? '',
+        bookList: Array.isArray(saved.annualGoals?.books?.bookList)
+          ? saved.annualGoals.books.bookList
+          : [],
       },
     },
     hasSeenStartWelcome:
