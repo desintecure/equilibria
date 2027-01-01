@@ -1,6 +1,6 @@
 import React from 'react';
 import { TabType } from '../types';
-import { Zap, Calendar, Target, Trophy, Scale } from 'lucide-react';
+import { Zap, Calendar, Target, Trophy, Scale, Award } from 'lucide-react';
 
 interface NavigationProps {
   currentTab: TabType;
@@ -14,6 +14,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentTab, onTabChange 
     { id: 'semana', label: 'Semana', icon: Target },
     { id: 'objetivos', label: 'Objetivos', icon: Trophy },
     { id: 'peso', label: 'Peso', icon: Scale },
+    { id: 'conquistas', label: 'Conquistas', icon: Award },
   ];
 
   return (

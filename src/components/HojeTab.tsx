@@ -29,6 +29,7 @@ interface HojeTabProps {
   onConfirmMoveFreeDay: (dateStr: string) => void;
   onSaveManual?: () => void;
   saveSuccess?: boolean;
+  productiveStreak?: number;
 }
 
 export const HojeTab: React.FC<HojeTabProps> = ({
@@ -45,6 +46,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
   onConfirmMoveFreeDay,
   onSaveManual,
   saveSuccess,
+  productiveStreak = 0,
 }) => {
   const todayDay = getDayDataSafe(weeksData, todayStr, userSettings);
   const todayCalc =
@@ -76,6 +78,23 @@ export const HojeTab: React.FC<HojeTabProps> = ({
 
   return (
     <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
+      {/* Green encouragement message when user has at least 1 productive day streak */}
+      {productiveStreak >= 1 && (
+        <div className="bg-[#e7f9f1] border border-[#9be3c5] rounded-2xl p-4 flex items-center gap-3 shadow-xs animate-fadeIn">
+          <div className="w-9 h-9 rounded-xl bg-[#1d9a6c] text-white flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <div>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#1d9a6c]">
+              Parabéns pelo pequeno esforço! 🌿
+            </p>
+            <p className="text-xs font-bold text-[#146b4b] mt-0.5 leading-snug">
+              Você saiu do zero ({productiveStreak} {productiveStreak === 1 ? 'dia produtivo consecutivo' : 'dias produtivos consecutivos'}). Sair da inércia é a vitória mais importante. Continue firme!
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Reality check coral alert when consecutive previous zeroed days >= threshold */}
       {shouldTriggerAlert && (
         <div className="app-card-coral p-4 space-y-2.5 animate-fadeIn">

@@ -39,6 +39,7 @@ import { AgendaTab } from './components/AgendaTab';
 import { SemanaTab } from './components/SemanaTab';
 import { ObjetivosTab } from './components/ObjetivosTab';
 import { PesoTab } from './components/PesoTab';
+import { ConquistasTab } from './components/ConquistasTab';
 import { CelebrationModal } from './components/CelebrationModal';
 import { DoomscrollingAlertModal } from './components/DoomscrollingAlertModal';
 
@@ -58,8 +59,8 @@ export default function App() {
   const [agendaSelectedDate, setAgendaSelectedDate] = useState<string>(todayStr);
   const [showMoveFreeDayWarning, setShowMoveFreeDayWarning] = useState<string | null>(null);
 
-  const [settings, setSettings] = useState<UserSettings>(defaultSettings);
-  const [weeksData, setWeeksData] = useState<Record<string, WeekData>>({});
+  const [settings, setSettings] = useState<UserSettings>(() => loadState().settings);
+  const [weeksData, setWeeksData] = useState<Record<string, WeekData>>(() => loadState().weeksData);
   const [isCloudLoaded, setIsCloudLoaded] = useState<boolean>(false);
   const [isSyncingToCloud, setIsSyncingToCloud] = useState<boolean>(false);
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
@@ -537,6 +538,7 @@ export default function App() {
               onConfirmMoveFreeDay={handleConfirmMoveFreeDay}
               onSaveManual={handleManualSave}
               saveSuccess={saveSuccess}
+              productiveStreak={productiveStreak}
             />
           )}
           {currentTab === 'agenda' && (
@@ -587,6 +589,12 @@ export default function App() {
               onOpenTestCelebration={handleOpenTestCelebration}
               onExportBackup={handleExportBackup}
               onImportBackup={handleImportBackup}
+            />
+          )}
+          {currentTab === 'conquistas' && (
+            <ConquistasTab
+              userSettings={settings}
+              productiveStreak={productiveStreak}
             />
           )}
         </main>
