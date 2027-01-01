@@ -4,14 +4,12 @@ import {
   WeekData,
   EnglishGoalStatus,
   ConcursoGoalStatus,
-  CnhStage,
 } from '../types';
 import { getDoomscrollingStats } from '../utils/productivity';
 import {
   Trophy,
   Languages,
   Landmark,
-  Car,
   Smartphone,
   BookOpen,
   Scale,
@@ -33,15 +31,6 @@ const CONCURSO_STATUSES: ConcursoGoalStatus[] = [
   'Estudando',
   'Edital aberto',
   'Inscrita',
-  'Aprovada',
-];
-
-const CNH_STAGES: CnhStage[] = [
-  'Matrícula',
-  'Aulas teóricas',
-  'Prova teórica',
-  'Aulas práticas',
-  'Exame prático',
   'Aprovada',
 ];
 
@@ -199,7 +188,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
     });
   };
 
-  const handleAddSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', title: string) => {
+  const handleAddSubtask = (goalKey: 'english' | 'concurso' | 'doomscrolling', title: string) => {
     const currentGoal = goals[goalKey];
     const subtasks = currentGoal.subtasks || [];
     const newItem = { id: Date.now().toString(), title, completed: true };
@@ -211,7 +200,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
     });
   };
 
-  const handleToggleSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', id: string) => {
+  const handleToggleSubtask = (goalKey: 'english' | 'concurso' | 'doomscrolling', id: string) => {
     const currentGoal = goals[goalKey];
     const subtasks = currentGoal.subtasks || [];
     const updated = subtasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
@@ -223,7 +212,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
     });
   };
 
-  const handleDeleteSubtask = (goalKey: 'english' | 'concurso' | 'cnh' | 'doomscrolling', id: string) => {
+  const handleDeleteSubtask = (goalKey: 'english' | 'concurso' | 'doomscrolling', id: string) => {
     const currentGoal = goals[goalKey];
     const subtasks = currentGoal.subtasks || [];
     const updated = subtasks.filter((t) => t.id !== id);
@@ -275,19 +264,6 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
   );
   const remainingTo70s = Math.max(0, Number((currentW - threshold70s).toFixed(1)));
   const remainingToFinal = Math.max(0, Number((currentW - finalTargetW).toFixed(1)));
-
-  const toggleCnhStage = (stage: CnhStage) => {
-    const current = goals.cnh.stagesCompleted || [];
-    const exists = current.includes(stage);
-    const updated = exists
-      ? current.filter((s) => s !== stage)
-      : [...current, stage];
-    updateGoals({
-      cnh: { ...goals.cnh, stagesCompleted: updated },
-    });
-  };
-
-  const cnhPct = Math.round(((goals.cnh.stagesCompleted || []).length / CNH_STAGES.length) * 100);
 
   return (
     <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
@@ -422,68 +398,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
         />
       </div>
 
-      {/* 3. CNH */}
-      <div className="app-card p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
-              <Car className="w-4 h-4" />
-            </div>
-            <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
-              3. Conseguir minha carteira de motorista (CNH)
-            </h3>
-          </div>
-          <span className="text-[11px] font-extrabold text-[#5289f6] shrink-0">
-            {cnhPct}%
-          </span>
-        </div>
 
-        <div className="w-full h-2.5 bg-[#f2f7ff] rounded-full overflow-hidden border border-[#cde1ff]">
-          <div
-            className={`h-full rounded-full transition-all duration-500 ${
-              cnhPct === 100 ? 'bg-[#3ecf8e]' : 'bg-[#5289f6]'
-            }`}
-            style={{ width: `${cnhPct}%` }}
-          />
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {CNH_STAGES.map((stage) => {
-            const done = (goals.cnh.stagesCompleted || []).includes(stage);
-            return (
-              <button
-                key={stage}
-                type="button"
-                onClick={() => toggleCnhStage(stage)}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all ${
-                  done
-                    ? 'bg-[#e7f9f1] text-[#1d9a6c] border-[#9be3c5]'
-                    : 'bg-[#f2f7ff] text-[#2a437e] border-[#cde1ff] hover:bg-[#e6f0ff]'
-                }`}
-              >
-                {done && <Check className="w-3 h-3 stroke-[3]" />}
-                {stage}
-              </button>
-            );
-          })}
-        </div>
-
-        <input
-          type="text"
-          placeholder="Nota curta (ex.: autoescola, horários das aulas)"
-          value={goals.cnh.note}
-          onChange={(e) => updateGoals({ cnh: { ...goals.cnh, note: e.target.value } })}
-          className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
-        />
-
-        <GoalSubtaskWidget
-          subtasks={goals.cnh.subtasks || []}
-          onAdd={(title) => handleAddSubtask('cnh', title)}
-          onToggle={(id) => handleToggleSubtask('cnh', id)}
-          onDelete={(id) => handleDeleteSubtask('cnh', id)}
-          placeholder="Adicionar tarefa da CNH..."
-        />
-      </div>
 
       {/* 4. Doomscrolling (auto from daily checklist) */}
       <div className="app-card p-5 space-y-3">

@@ -1,4 +1,4 @@
-export type TabType = 'hoje' | 'agenda' | 'semana' | 'objetivos' | 'peso';
+export type TabType = 'hoje' | 'agenda' | 'semana' | 'objetivos' | 'peso' | 'conquistas';
 
 export type WeekFormat = 'sat_sun' | 'one_free' | 'linear';
 
@@ -27,13 +27,7 @@ export type ConcursoGoalStatus =
   | 'Inscrita'
   | 'Aprovada';
 
-export type CnhStage =
-  | 'Matrícula'
-  | 'Aulas teóricas'
-  | 'Prova teórica'
-  | 'Aulas práticas'
-  | 'Exame prático'
-  | 'Aprovada';
+
 
 export interface StudySession {
   id: string;
@@ -95,11 +89,7 @@ export interface AnnualGoals {
     note: string;
     subtasks?: GoalSubtask[];
   };
-  cnh: {
-    stagesCompleted: CnhStage[];
-    note: string;
-    subtasks?: GoalSubtask[];
-  };
+
   doomscrolling: {
     note: string;
     subtasks?: GoalSubtask[];

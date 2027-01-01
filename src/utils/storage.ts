@@ -60,10 +60,7 @@ export const defaultSettings: UserSettings = {
       status: 'Estudando',
       note: '',
     },
-    cnh: {
-      stagesCompleted: [],
-      note: '',
-    },
+
     doomscrolling: {
       note: '',
     },
@@ -126,15 +123,7 @@ export function migrateSettings(raw: unknown): UserSettings {
           ? saved.annualGoals.concurso.subtasks
           : [],
       },
-      cnh: {
-        stagesCompleted: Array.isArray(saved.annualGoals?.cnh?.stagesCompleted)
-          ? saved.annualGoals!.cnh!.stagesCompleted
-          : [],
-        note: saved.annualGoals?.cnh?.note ?? '',
-        subtasks: Array.isArray(saved.annualGoals?.cnh?.subtasks)
-          ? saved.annualGoals.cnh.subtasks
-          : [],
-      },
+
       doomscrolling: {
         note: saved.annualGoals?.doomscrolling?.note ?? '',
         subtasks: Array.isArray(saved.annualGoals?.doomscrolling?.subtasks)
