@@ -1,4 +1,4 @@
-export type TabType = 'hoje' | 'agenda' | 'semana' | 'objetivos' | 'peso' | 'conquistas';
+export type TabType = 'hoje' | 'agenda' | 'semana' | 'objetivos' | 'peso';
 
 export type WeekFormat = 'sat_sun' | 'one_free' | 'linear';
 

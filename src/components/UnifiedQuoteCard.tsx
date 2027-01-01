@@ -76,7 +76,7 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
       const member = MEMBER_AVATARS[(currentQuote as AhofQuote).member] as { name: string; emoji: string; img: string };
       return (
         <div
-          className="w-[52px] h-[52px] shrink-0 rounded-full border-2 border-[#cde1ff] bg-[#e6f0ff] flex items-center justify-center overflow-hidden shadow-xs"
+          className="w-[52px] h-[52px] shrink-0 rounded-full border-2 border-[#ffd1dc] bg-[#ffe6ed] flex items-center justify-center overflow-hidden shadow-xs"
           title={member.name}
         >
           {member.img ? (
@@ -97,7 +97,7 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
 
     // Frases de foco: ícone neutro minimalista (NUNCA foto ou emoji de membro do AHOF)
     return (
-      <div className="w-[52px] h-[52px] shrink-0 rounded-full border-2 border-[#cde1ff] bg-gradient-to-br from-[#e6f0ff] to-[#d6e4ff] flex items-center justify-center text-[#5289f6] shadow-xs">
+      <div className="w-[52px] h-[52px] shrink-0 rounded-full border-2 border-[#ffd1dc] bg-gradient-to-br from-[#ffe6ed] to-[#ffd1dc] flex items-center justify-center text-[#ff758c] shadow-xs">
         {currentQuote.icon === 'zap' && <Zap className="w-5 h-5" />}
         {currentQuote.icon === 'target' && <Target className="w-5 h-5" />}
         {currentQuote.icon === 'scroll' && <ScrollText className="w-5 h-5" />}
@@ -112,7 +112,7 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
     <div className="app-card p-4 space-y-3">
       {/* Top controls: pill filter + discreet Próxima */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex bg-[#f2f7ff] p-1 rounded-full border border-[#cde1ff]/70">
+        <div className="flex bg-[#fff0f3] p-1 rounded-full border border-[#ffd1dc]/70">
           {(
             [
               { id: 'todas', label: 'Todas' },
@@ -126,8 +126,8 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
               onClick={() => handleFilterChange(item.id)}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                 filter === item.id
-                  ? 'bg-[#5289f6] text-white shadow-xs'
-                  : 'text-[#6b8ec4] hover:text-[#2a437e]'
+                  ? 'bg-[#ff758c] text-white shadow-xs'
+                  : 'text-[#a87380] hover:text-[#73404c]'
               }`}
             >
               {item.label}
@@ -138,7 +138,7 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
         <button
           type="button"
           onClick={handleNext}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-[#5289f6] bg-[#e6f0ff] hover:bg-[#d6e4ff] transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-[#ff758c] bg-[#ffe6ed] hover:bg-[#ffd1dc] transition-all"
         >
           <RefreshCw className="w-3 h-3" />
           Próxima
@@ -154,37 +154,52 @@ export const UnifiedQuoteCard: React.FC<UnifiedQuoteCardProps> = ({
         <div className="flex flex-col items-center shrink-0">
           {renderAvatar()}
           {memberName && (
-            <span className="mt-1 text-[10px] font-extrabold text-[#5289f6] tracking-wide">
+            <span className="mt-1 text-[10px] font-extrabold text-[#ff758c] tracking-wide">
               {memberName}
             </span>
           )}
         </div>
 
-        <div className="relative flex-1 min-w-0 bg-[#f2f7ff] group-hover:bg-[#eaf2ff] transition-colors border border-[#cde1ff] rounded-2xl rounded-tl-sm px-3.5 py-3">
-          <p className="text-[13px] leading-snug font-bold text-[#2a437e] break-words">
+        <div className="relative flex-1 min-w-0 bg-[#ffe6ed] group-hover:bg-[#ffd1dc] transition-colors border border-[#ffd1dc] rounded-2xl rounded-tl-sm px-3.5 py-3">
+          <p className="text-[13px] leading-snug font-bold text-[#73404c] break-words">
             “{currentQuote.text}”
           </p>
 
           <div className="mt-1.5 flex items-center justify-between gap-2">
             {currentQuote.type === 'ahof' ? (
-              <span className="text-[10px] font-bold text-[#6b8ec4]">
+              <span className="text-[10px] font-bold text-[#a87380]">
                 {currentQuote.trigger === 'estudo' ? 'Pilar: Estudo' : 'Pilar: Treino'}
               </span>
             ) : currentQuote.author ? (
-              <span className="text-[11px] font-bold text-[#5289f6]">
+              <span className="text-[11px] font-bold text-[#ff758c]">
                 — {currentQuote.author}
               </span>
             ) : (
-              <span className="text-[10px] font-bold text-[#6b8ec4] uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-[#a87380] uppercase tracking-wider">
                 Lema
               </span>
             )}
-            <span className="text-[10px] font-semibold text-[#6b8ec4]/80">
+            <span className="text-[10px] font-semibold text-[#a87380]/80">
               {safeIndex + 1}/{playlist.length}
             </span>
           </div>
         </div>
       </button>
+
+      {/* Steven Audio Button */}
+      <div className="pt-1">
+        <button
+          type="button"
+          onClick={() => {
+            const audio = new Audio('/assets/aistudio/ssstwitter.com_1798836896388_537efcdd.mp3');
+            audio.play().catch((err) => console.log('Audio error:', err));
+          }}
+          className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#ffe6ed] to-[#ffd1dc] hover:from-[#ffd1dc] hover:to-[#ffb6c1] border border-[#ff758c]/40 text-[#73404c] text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-95"
+        >
+          <span className="text-base animate-pulse">🦊🔊</span>
+          <span>Ouvir Steven: "Noona, pare de relaxar!"</span>
+        </button>
+      </div>
     </div>
   );
 };

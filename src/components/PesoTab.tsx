@@ -53,7 +53,7 @@ function drawEquilibraIcon(size: number, maskable: boolean): string {
 
   const grad = ctx.createLinearGradient(0, 0, size, size);
   grad.addColorStop(0, '#9cc2ff');
-  grad.addColorStop(1, '#5289f6');
+  grad.addColorStop(1, '#ff758c');
   ctx.fillStyle = grad;
 
   if (maskable) {
@@ -329,14 +329,14 @@ export const PesoTab: React.FC<PesoTabProps> = ({
       {/* Weight Progress Card & Line Chart */}
       <div className="app-card p-5 space-y-4 overflow-hidden">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Scale className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Acompanhamento de Peso & Curva
             </h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Digite os valores pelo teclado rumo aos {userSettings.targetWeight} kg
             </p>
           </div>
@@ -344,7 +344,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
 
         <div className="grid grid-cols-3 gap-2.5">
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">Inicial</label>
+            <label className="text-[11px] font-bold text-[#9c6375] block">Inicial</label>
             <input
               type="text"
               inputMode="decimal"
@@ -360,11 +360,11 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               onBlur={() =>
                 commitManualWeightField('initialWeight', initialWeightText, setInitialWeightText)
               }
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-2.5 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-2.5 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">Atual</label>
+            <label className="text-[11px] font-bold text-[#9c6375] block">Atual</label>
             <input
               type="text"
               inputMode="decimal"
@@ -380,11 +380,11 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               onBlur={() =>
                 commitManualWeightField('currentWeight', currentWeightText, setCurrentWeightText)
               }
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-2.5 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-2.5 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">Meta Final</label>
+            <label className="text-[11px] font-bold text-[#9c6375] block">Meta Final</label>
             <input
               type="text"
               inputMode="decimal"
@@ -400,18 +400,18 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               onBlur={() =>
                 commitManualWeightField('targetWeight', targetWeightText, setTargetWeightText)
               }
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-2.5 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-2.5 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
         </div>
 
         {/* Responsive SVG Weight Loss Line Chart */}
-        <div className="bg-[#f2f7ff] p-3.5 rounded-2xl border border-[#cde1ff] space-y-2">
+        <div className="bg-[#fff0f3] p-3.5 rounded-2xl border border-[#ffb3c6] space-y-2">
           <div className="w-full flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-[#2a437e] flex items-center gap-1">
-              <TrendingDown className="w-3.5 h-3.5 text-[#5289f6]" /> Curva de Queda
+            <span className="text-xs font-extrabold text-[#6b3a4a] flex items-center gap-1">
+              <TrendingDown className="w-3.5 h-3.5 text-[#ff758c]" /> Curva de Queda
             </span>
-            <span className="text-[10px] font-bold text-[#6b8ec4]">
+            <span className="text-[10px] font-bold text-[#9c6375]">
               Meta: {userSettings.targetWeight} kg
             </span>
           </div>
@@ -435,7 +435,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               {points.length > 1 && (
                 <polyline
                   fill="none"
-                  stroke="#5289f6"
+                  stroke="#ff758c"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -449,7 +449,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                     cy={p.y}
                     r="4.5"
                     fill="#ffffff"
-                    stroke="#5289f6"
+                    stroke="#ff758c"
                     strokeWidth="2.5"
                   />
                   <text
@@ -458,7 +458,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                     textAnchor="middle"
                     fontSize="9.5"
                     fontWeight="800"
-                    fill="#2a437e"
+                    fill="#6b3a4a"
                   >
                     {p.weight}
                   </text>
@@ -468,7 +468,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                     textAnchor="middle"
                     fontSize="8.5"
                     fontWeight="700"
-                    fill="#6b8ec4"
+                    fill="#9c6375"
                   >
                     {p.date}
                   </text>
@@ -486,7 +486,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               placeholder="Data (ex: 29/12)"
               value={newWeightDate}
               onChange={(e) => setNewWeightDate(e.target.value)}
-              className="col-span-5 min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="col-span-5 min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
             <input
               type="text"
@@ -497,7 +497,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                 setNewWeightVal(e.target.value);
                 if (weightError) setWeightError(null);
               }}
-              className="col-span-7 min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="col-span-7 min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           {weightError && (
@@ -505,7 +505,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
           )}
           <button
             type="submit"
-            className="w-full py-2.5 bg-[#5289f6] hover:bg-[#4178e8] text-white rounded-full text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 bg-[#ff758c] hover:bg-[#ff5c89] text-white rounded-full text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" /> Inserir peso atual
           </button>
@@ -515,83 +515,83 @@ export const PesoTab: React.FC<PesoTabProps> = ({
       {/* Calories Parameters */}
       <div className="app-card p-5 space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Flame className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Parâmetros de Calorias
             </h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Banco semanal e piso de segurança
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-[#6b8ec4] text-left font-bold">
+        <p className="text-xs text-[#9c6375] text-left font-bold">
           {saveMessage ? '✓ Salvo automaticamente' : 'Alterações salvas automaticamente'}
         </p>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">
+            <label className="text-[11px] font-bold text-[#9c6375] block">
               Meta Semanal (kcal)
             </label>
             <input
               type="number"
               value={userSettings.weeklyCalories}
               onChange={(e) => handleChange('weeklyCalories', Number(e.target.value))}
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">
+            <label className="text-[11px] font-bold text-[#9c6375] block">
               Piso Mínimo (kcal)
             </label>
             <input
               type="number"
               value={userSettings.dailySafetyFloor}
               onChange={(e) => handleChange('dailySafetyFloor', Number(e.target.value))}
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">
+            <label className="text-[11px] font-bold text-[#9c6375] block">
               Dia Livre (kcal)
             </label>
             <input
               type="number"
               value={userSettings.freeDayValue}
               onChange={(e) => handleChange('freeDayValue', Number(e.target.value))}
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">
+            <label className="text-[11px] font-bold text-[#9c6375] block">
               Sábado (kcal)
             </label>
             <input
               type="number"
               value={userSettings.saturdayValue}
               onChange={(e) => handleChange('saturdayValue', Number(e.target.value))}
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
           <div className="min-w-0 col-span-2">
-            <label className="text-[11px] font-bold text-[#6b8ec4] block">
+            <label className="text-[11px] font-bold text-[#9c6375] block">
               Domingo (kcal)
             </label>
             <input
               type="number"
               value={userSettings.sundayValue}
               onChange={(e) => handleChange('sundayValue', Number(e.target.value))}
-              className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Compensação de Excesso
           </label>
           <div className="grid grid-cols-3 gap-1.5">
@@ -608,8 +608,8 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                 onClick={() => handleChange('calorieCompensationMode', opt.id)}
                 className={`py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all ${
                   (userSettings.calorieCompensationMode || 'free_day') === opt.id
-                    ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                    : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                    ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                    : 'bg-white border-[#ffb3c6] text-[#9c6375]'
                 }`}
               >
                 {opt.label}
@@ -619,7 +619,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Regra do Próximo Dia Livre
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -628,8 +628,8 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               onClick={() => handleChange('freeDayRule', 'calendar')}
               className={`py-2 px-2 rounded-xl text-xs font-bold transition-all border ${
                 (userSettings.freeDayRule || 'calendar') === 'calendar'
-                  ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                  : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                  ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                  : 'bg-white border-[#ffb3c6] text-[#9c6375]'
               }`}
             >
               Semana Calendário
@@ -639,8 +639,8 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               onClick={() => handleChange('freeDayRule', 'rolling')}
               className={`py-2 px-2 rounded-xl text-xs font-bold transition-all border ${
                 userSettings.freeDayRule === 'rolling'
-                  ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                  : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                  ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                  : 'bg-white border-[#ffb3c6] text-[#9c6375]'
               }`}
             >
               Intervalo 7 Dias
@@ -648,15 +648,15 @@ export const PesoTab: React.FC<PesoTabProps> = ({
           </div>
         </div>
 
-        <label className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2.5 cursor-pointer">
-          <span className="text-xs font-bold text-[#2a437e]">
+        <label className="flex items-center justify-between gap-2 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2.5 cursor-pointer">
+          <span className="text-xs font-bold text-[#6b3a4a]">
             Creditar sobra no Dia Livre / fim de semana
           </span>
           <input
             type="checkbox"
             checked={Boolean(userSettings.creditUnusedCalories)}
             onChange={(e) => handleChange('creditUnusedCalories', e.target.checked)}
-            className="w-4 h-4 accent-[#5289f6]"
+            className="w-4 h-4 accent-[#ff758c]"
           />
         </label>
       </div>
@@ -664,33 +664,33 @@ export const PesoTab: React.FC<PesoTabProps> = ({
       {/* Exercise Parameters */}
       <div className="app-card p-5 space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Dumbbell className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Parâmetros de Exercícios
             </h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Minutos semanais e dias padrão
             </p>
           </div>
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Minutos Semanais
           </label>
           <input
             type="number"
             value={userSettings.weeklyExerciseMinutes}
             onChange={(e) => handleChange('weeklyExerciseMinutes', Number(e.target.value))}
-            className="w-full min-w-0 mt-1 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+            className="w-full min-w-0 mt-1 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
           />
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#6b8ec4] block mb-1.5">
+          <label className="text-[11px] font-bold text-[#9c6375] block mb-1.5">
             Dias Padrão de Treino
           </label>
           <div className="flex justify-between gap-1">
@@ -705,8 +705,8 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                   onClick={() => toggleWorkoutDay(day.id)}
                   className={`w-9 h-9 rounded-xl text-xs font-extrabold transition-all border ${
                     isActive
-                      ? 'bg-[#5289f6] text-white border-[#5289f6] shadow-xs'
-                      : 'bg-[#f2f7ff] text-[#6b8ec4] border-[#cde1ff]'
+                      ? 'bg-[#ff758c] text-white border-[#ff758c] shadow-xs'
+                      : 'bg-[#fff0f3] text-[#9c6375] border-[#ffb3c6]'
                   }`}
                 >
                   {day.label}
@@ -717,7 +717,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Redistribuição de Atraso
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -733,8 +733,8 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                 onClick={() => handleChange('exerciseRedistributionMode', opt.id)}
                 className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all ${
                   (userSettings.exerciseRedistributionMode || 'add_delay') === opt.id
-                    ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                    : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                    ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                    : 'bg-white border-[#ffb3c6] text-[#9c6375]'
                 }`}
               >
                 {opt.label}
@@ -747,30 +747,30 @@ export const PesoTab: React.FC<PesoTabProps> = ({
       {/* Productivity Parameters Card */}
       <div className="app-card p-5 space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Zap className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Parâmetros de Produtividade
             </h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Rigor do dia produtivo, alerta e marcos
             </p>
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Critério de dia produtivo
           </label>
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2.5 text-xs font-bold text-[#2a437e]">
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2.5 text-xs font-bold text-[#6b3a4a]">
             Mínimo 4/6 itens cumpridos (estudo, leitura, hobby, sem doomscrolling, exercício e calorias).
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-[#6b8ec4] block">
+          <label className="text-[11px] font-bold text-[#9c6375] block">
             Dias seguidos zerados para alerta
           </label>
           <input
@@ -784,30 +784,30 @@ export const PesoTab: React.FC<PesoTabProps> = ({
                 alertAfterZeroDays: Math.max(1, Number(e.target.value) || 3),
               })
             }
-            className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+            className="w-full min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
           />
-          <p className="text-[10px] font-semibold text-[#6b8ec4]">
+          <p className="text-[10px] font-semibold text-[#9c6375]">
             Padrão: 3 dias completos zerados (entrando no 4º dia dispara o banner coral na aba Hoje).
           </p>
         </div>
 
         {/* Toggle for doomscrolling reality-check modal */}
-        <label className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2.5 cursor-pointer">
-          <span className="text-xs font-bold text-[#2a437e] leading-snug">
+        <label className="flex items-center justify-between gap-2 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2.5 cursor-pointer">
+          <span className="text-xs font-bold text-[#6b3a4a] leading-snug">
             Mostrar alerta de choque ao marcar doomscrolling
           </span>
           <input
             type="checkbox"
             checked={doomAlertEnabled}
             onChange={(e) => handleChange('doomAlertEnabled', e.target.checked)}
-            className="w-4 h-4 accent-[#5289f6] shrink-0"
+            className="w-4 h-4 accent-[#ff758c] shrink-0"
           />
         </label>
 
         {/* Unlocked milestones history */}
         {unlockedMilestones.length > 0 && (
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3 space-y-2">
-            <p className="text-[11px] font-extrabold text-[#2a437e] flex items-center gap-1.5">
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3 space-y-2">
+            <p className="text-[11px] font-extrabold text-[#6b3a4a] flex items-center gap-1.5">
               <Trophy className="w-3.5 h-3.5 text-[#f5b942]" />
               Marcos já desbloqueados
             </p>
@@ -815,7 +815,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
               {unlockedMilestones.map((m) => (
                 <span
                   key={m}
-                  className="px-2.5 py-0.5 rounded-full bg-white border border-[#cde1ff] text-[10px] font-extrabold text-[#2a437e]"
+                  className="px-2.5 py-0.5 rounded-full bg-white border border-[#ffb3c6] text-[10px] font-extrabold text-[#6b3a4a]"
                 >
                   {getMilestoneLabel(m)}
                 </span>
@@ -828,9 +828,9 @@ export const PesoTab: React.FC<PesoTabProps> = ({
         <button
           type="button"
           onClick={onOpenTestCelebration}
-          className="w-full py-2 px-3 rounded-full bg-[#f2f7ff] hover:bg-[#e6f0ff] border border-[#cde1ff] text-[#2a437e] text-[11px] font-bold transition-all flex items-center justify-center gap-1.5"
+          className="w-full py-2 px-3 rounded-full bg-[#fff0f3] hover:bg-[#ffe6ed] border border-[#ffb3c6] text-[#6b3a4a] text-[11px] font-bold transition-all flex items-center justify-center gap-1.5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#5289f6]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#ff758c]" />
           Testar tela de parabéns
         </button>
       </div>
@@ -838,21 +838,21 @@ export const PesoTab: React.FC<PesoTabProps> = ({
       {/* NEW: Dados & Backup (.json) + PWA Card */}
       <div className="app-card p-5 space-y-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Database className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-extrabold text-[#2a437e]">Dados & Backup</h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">Dados & Backup</h4>
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Exporte ou restaure seu histórico em .json
             </p>
           </div>
         </div>
 
-        <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-bold text-[#6b8ec4]">
+        <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-bold text-[#9c6375]">
           <span>
             Último backup:{' '}
-            <strong className="text-[#2a437e]">
+            <strong className="text-[#6b3a4a]">
               {formattedLastBackup || 'Nenhum backup feito ainda'}
             </strong>
           </span>
@@ -873,7 +873,7 @@ export const PesoTab: React.FC<PesoTabProps> = ({
           <button
             type="button"
             onClick={handleExportClick}
-            className="w-full py-2.5 px-3 rounded-full bg-[#5289f6] hover:bg-[#4178e8] text-white text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-3 rounded-full bg-[#ff758c] hover:bg-[#ff5c89] text-white text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             Exportar backup (.json)
@@ -882,9 +882,9 @@ export const PesoTab: React.FC<PesoTabProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full py-2.5 px-3 rounded-full bg-white hover:bg-[#e6f0ff] border border-[#cde1ff] text-[#2a437e] text-xs font-extrabold transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-3 rounded-full bg-white hover:bg-[#ffe6ed] border border-[#ffb3c6] text-[#6b3a4a] text-xs font-extrabold transition-all flex items-center justify-center gap-1.5"
           >
-            <Upload className="w-3.5 h-3.5 text-[#5289f6]" />
+            <Upload className="w-3.5 h-3.5 text-[#ff758c]" />
             Importar backup (.json)
           </button>
           <input
@@ -951,12 +951,12 @@ export const PesoTab: React.FC<PesoTabProps> = ({
         )}
 
         {/* In-app PWA install prompt (auto-hides if standalone) */}
-        <div className="pt-1 border-t border-[#cde1ff]/70 space-y-2">
+        <div className="pt-1 border-t border-[#ffb3c6]/70 space-y-2">
           <PWAInstallButton />
           <button
             type="button"
             onClick={handleGeneratePwaIcons}
-            className="w-full py-2 px-3 rounded-full bg-[#f2f7ff] hover:bg-[#e6f0ff] border border-[#cde1ff] text-[#6b8ec4] hover:text-[#2a437e] text-[11px] font-bold transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2 px-3 rounded-full bg-[#fff0f3] hover:bg-[#ffe6ed] border border-[#ffb3c6] text-[#9c6375] hover:text-[#6b3a4a] text-[11px] font-bold transition-all flex items-center justify-center gap-1.5"
           >
             <ImageDown className="w-3.5 h-3.5" />
             Gerar ícones PWA (PNG)
@@ -972,9 +972,9 @@ export const PesoTab: React.FC<PesoTabProps> = ({
         <button
           type="button"
           onClick={() => setShowResetConfirm(true)}
-          className="w-full py-3 bg-white border-2 border-[#cde1ff] text-[#2a437e] rounded-full text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#e6f0ff] transition-all shadow-xs"
+          className="w-full py-3 bg-white border-2 border-[#ffb3c6] text-[#6b3a4a] rounded-full text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#ffe6ed] transition-all shadow-xs"
         >
-          <RotateCcw className="w-4 h-4 text-[#5289f6]" /> Restaurar Padrões
+          <RotateCcw className="w-4 h-4 text-[#ff758c]" /> Restaurar Padrões
         </button>
 
         <button

@@ -65,7 +65,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
       ? 'bg-[#ffe8ec] text-[#d94b64] border-[#f7bcc8]'
       : todaySummary.statusLabel === 'CUMPRIDO'
       ? 'bg-[#e7f9f1] text-[#1d9a6c] border-[#9be3c5]'
-      : 'bg-[#e6f0ff] text-[#2a437e] border-[#cde1ff]';
+      : 'bg-[#ffe6ed] text-[#6b3a4a] border-[#ffb3c6]';
 
   const todayFormatted = formatFriendlyDate(new Date(todayStr + 'T00:00:00'));
 
@@ -95,8 +95,8 @@ export const HojeTab: React.FC<HojeTabProps> = ({
         </div>
       )}
 
-      {/* Reality check coral alert when consecutive previous zeroed days >= threshold */}
-      {shouldTriggerAlert && (
+      {/* Reality check coral alert ONLY when productiveStreak === 0 and consecutiveZeroDays >= 7 (more than a week) */}
+      {productiveStreak === 0 && consecutiveZeroDays >= 7 && (
         <div className="app-card-coral p-4 space-y-2.5 animate-fadeIn">
           <div className="flex items-start gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-[#d94b64] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -118,10 +118,10 @@ export const HojeTab: React.FC<HojeTabProps> = ({
       <div className="app-card px-4 py-3 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
               Hoje · {todayFormatted}
             </p>
-            <p className="text-xs font-extrabold text-[#2a437e]">
+            <p className="text-xs font-extrabold text-[#6b3a4a]">
               {todaySummary.checklistDone}/6 itens · {todaySummary.pillarsDone}/4 pilares
             </p>
           </div>
@@ -132,7 +132,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 border-t border-[#cde1ff]/60 text-[11px] font-bold">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 border-t border-[#ffb3c6]/60 text-[11px] font-bold">
           <span
             className={`inline-flex items-center gap-1 ${
               daysSinceStudy > 0 ? 'text-[#d94b64]' : 'text-[#1d9a6c]'
@@ -145,7 +145,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
               ? 'Estudo pendente hoje'
               : `${daysSinceStudy} ${daysSinceStudy === 1 ? 'dia' : 'dias'} sem estudar`}
           </span>
-          <span className="text-[#cde1ff]">•</span>
+          <span className="text-[#ffb3c6]">•</span>
           <span
             className={`inline-flex items-center gap-1 ${
               daysSinceWorkout > 0 ? 'text-[#d94b64]' : 'text-[#1d9a6c]'
@@ -193,7 +193,7 @@ export const HojeTab: React.FC<HojeTabProps> = ({
             className={`w-full py-3.5 px-4 rounded-2xl border text-xs font-extrabold transition-all shadow-md flex items-center justify-center gap-2 ${
               saveSuccess
                 ? 'bg-[#e7f9f1] text-[#1d9a6c] border-[#9be3c5]'
-                : 'bg-gradient-to-r from-[#5289f6] to-[#3f78ee] hover:from-[#4178e8] hover:to-[#3368d6] text-white border-transparent'
+                : 'bg-gradient-to-r from-[#ff758c] to-[#ff758c] hover:from-[#ff5c89] hover:to-[#ff5c89] text-white border-transparent'
             }`}
           >
             {saveSuccess ? (

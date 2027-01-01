@@ -181,25 +181,25 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
       {/* Weekly & Monthly Summary Cards */}
       <div className="grid grid-cols-2 gap-3">
         <div className="app-card p-3.5 space-y-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
             Resumo da Semana
           </p>
           <p className={`text-xl font-extrabold ${weekStats.productiveCount >= 4 ? 'text-[#1d9a6c]' : 'text-[#d94b64]'}`}>
-            {weekStats.productiveCount}/6 <span className="text-xs font-bold text-[#6b8ec4]">dias</span>
+            {weekStats.productiveCount}/6 <span className="text-xs font-bold text-[#9c6375]">dias</span>
           </p>
-          <p className="text-[11px] font-semibold text-[#6b8ec4]">
+          <p className="text-[11px] font-semibold text-[#9c6375]">
             Meta de 6 dias produtivos
           </p>
         </div>
 
         <div className="app-card p-3.5 space-y-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
             Resumo do Mês
           </p>
           <p className={`text-xl font-extrabold ${monthStats.productiveCount >= 15 ? 'text-[#1d9a6c]' : 'text-[#d94b64]'}`}>
-            {monthStats.productiveCount} <span className="text-xs font-bold text-[#6b8ec4]">dias produtivos</span>
+            {monthStats.productiveCount} <span className="text-xs font-bold text-[#9c6375]">dias produtivos</span>
           </p>
-          <p className="text-[11px] font-semibold text-[#6b8ec4]">
+          <p className="text-[11px] font-semibold text-[#9c6375]">
             {monthStats.productiveCount >= 15 ? 'Ritmo forte!' : 'Meta: 15+ dias'}
           </p>
         </div>
@@ -208,14 +208,14 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
       {/* Switcher & Header Controls */}
       <div className="app-card p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <div className="flex bg-[#f2f7ff] p-1 rounded-full border border-[#cde1ff]/70">
+          <div className="flex bg-[#fff0f3] p-1 rounded-full border border-[#ffb3c6]/70">
             <button
               type="button"
               onClick={() => setViewMode('month')}
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 viewMode === 'month'
-                  ? 'bg-[#5289f6] text-white shadow-xs'
-                  : 'text-[#6b8ec4]'
+                  ? 'bg-[#ff758c] text-white shadow-xs'
+                  : 'text-[#9c6375]'
               }`}
             >
               Mês
@@ -225,8 +225,8 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
               onClick={() => setViewMode('week')}
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 viewMode === 'week'
-                  ? 'bg-[#5289f6] text-white shadow-xs'
-                  : 'text-[#6b8ec4]'
+                  ? 'bg-[#ff758c] text-white shadow-xs'
+                  : 'text-[#9c6375]'
               }`}
             >
               Semana
@@ -235,7 +235,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
           <button
             type="button"
             onClick={handleJumpToday}
-            className="text-xs font-bold px-3.5 py-1.5 bg-[#e6f0ff] text-[#2a437e] rounded-full hover:bg-[#d6e4ff] transition-all border border-[#cde1ff]"
+            className="text-xs font-bold px-3.5 py-1.5 bg-[#ffe6ed] text-[#6b3a4a] rounded-full hover:bg-[#ffd1dc] transition-all border border-[#ffb3c6]"
           >
             Hoje
           </button>
@@ -245,11 +245,11 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
           <button
             type="button"
             onClick={handlePrevPeriod}
-            className="w-9 h-9 rounded-full bg-[#f2f7ff] border border-[#cde1ff] flex items-center justify-center text-[#2a437e] hover:bg-[#e6f0ff] transition-all"
+            className="w-9 h-9 rounded-full bg-[#fff0f3] border border-[#ffb3c6] flex items-center justify-center text-[#6b3a4a] hover:bg-[#ffe6ed] transition-all"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <h2 className="text-base font-extrabold text-[#2a437e] capitalize">
+          <h2 className="text-base font-extrabold text-[#6b3a4a] capitalize">
             {viewMode === 'month'
               ? `${monthNames[month]} de ${year}`
               : `Semana de ${selectedMondayDate.toLocaleDateString('pt-BR', {
@@ -260,7 +260,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
           <button
             type="button"
             onClick={handleNextPeriod}
-            className="w-9 h-9 rounded-full bg-[#f2f7ff] border border-[#cde1ff] flex items-center justify-center text-[#2a437e] hover:bg-[#e6f0ff] transition-all"
+            className="w-9 h-9 rounded-full bg-[#fff0f3] border border-[#ffb3c6] flex items-center justify-center text-[#6b3a4a] hover:bg-[#ffe6ed] transition-all"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -269,7 +269,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
         {/* Calendar Grid */}
         {viewMode === 'month' && (
           <div className="pt-1 space-y-2">
-            <div className="grid grid-cols-7 text-center text-xs font-extrabold text-[#6b8ec4]">
+            <div className="grid grid-cols-7 text-center text-xs font-extrabold text-[#9c6375]">
               <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
             </div>
             <div className="grid grid-cols-7 gap-1.5">
@@ -304,23 +304,23 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                     onClick={() => onSelectDate(dStr)}
                     className={`h-14 rounded-2xl flex flex-col items-center justify-between py-1.5 px-1 relative transition-all border ${
                       isSelected
-                        ? 'border-[#5289f6] bg-[#e6f0ff] shadow-xs ring-2 ring-[#5289f6]/25'
+                        ? 'border-[#ff758c] bg-[#ffe6ed] shadow-xs ring-2 ring-[#ff758c]/25'
                         : isZeroedPast
                         ? 'border-[#f7bcc8] bg-[#ffe8ec]/75 hover:border-[#d94b64]'
                         : prod.isProductive
                         ? 'border-[#9be3c5] bg-[#e7f9f1]/70 hover:border-[#3ecf8e]'
                         : isToday
-                        ? 'border-[#5289f6]/60 bg-white'
-                        : 'border-[#d4e3fc] bg-white hover:border-[#5289f6]'
+                        ? 'border-[#ff758c]/60 bg-white'
+                        : 'border-[#d4e3fc] bg-white hover:border-[#ff758c]'
                     }`}
                   >
                     <span
                       className={`text-[11px] font-extrabold leading-none ${
                         isSelected
-                          ? 'text-[#5289f6]'
+                          ? 'text-[#ff758c]'
                           : isZeroedPast
                           ? 'text-[#d94b64]'
-                          : 'text-[#2a437e]'
+                          : 'text-[#6b3a4a]'
                       }`}
                     >
                       {dayNum}
@@ -332,7 +332,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                         <Award className="w-2.5 h-2.5 text-[#b7791f] fill-[#f5b942]" />
                       )}
                       {prod.exercised && (
-                        <Dumbbell className="w-2.5 h-2.5 text-[#5289f6]" />
+                        <Dumbbell className="w-2.5 h-2.5 text-[#ff758c]" />
                       )}
                       {prod.isProductive && (
                         <Check className="w-2.5 h-2.5 text-[#1d9a6c] stroke-[3]" />
@@ -343,11 +343,11 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                     </div>
 
                     {/* Mini calorie progress bar */}
-                    <div className="w-full h-1 bg-[#e6f0ff] rounded-full overflow-hidden">
+                    <div className="w-full h-1 bg-[#ffe6ed] rounded-full overflow-hidden">
                       {calPct > 0 && (
                         <div
                           className={`h-full rounded-full ${
-                            calOver ? 'bg-[#d94b64]' : 'bg-[#5289f6]'
+                            calOver ? 'bg-[#d94b64]' : 'bg-[#ff758c]'
                           }`}
                           style={{ width: `${calPct}%` }}
                         />
@@ -359,7 +359,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
             </div>
 
             {/* Subtle legend */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-bold text-[#6b8ec4]">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[10px] font-bold text-[#9c6375]">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#e7f9f1] border border-[#9be3c5]" />
                 Produtivo (4/6)
@@ -373,7 +373,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                 Livre
               </span>
               <span className="inline-flex items-center gap-1">
-                <Dumbbell className="w-2.5 h-2.5 text-[#5289f6]" />
+                <Dumbbell className="w-2.5 h-2.5 text-[#ff758c]" />
                 Treino
               </span>
             </div>
@@ -396,29 +396,29 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                   key={dayCalc.dateStr}
                   className={`w-full p-3 rounded-2xl flex items-center justify-between gap-2 transition-all border text-left ${
                     isSelected
-                      ? 'border-[#5289f6] bg-[#e6f0ff]'
+                      ? 'border-[#ff758c] bg-[#ffe6ed]'
                       : isZeroed
                       ? 'border-[#f7bcc8] bg-[#ffe8ec]/70'
                       : 'border-[#d4e3fc] bg-white'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#f2f7ff] border border-[#cde1ff] flex flex-col items-center justify-center font-bold text-xs text-[#2a437e] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#fff0f3] border border-[#ffb3c6] flex flex-col items-center justify-center font-bold text-xs text-[#6b3a4a] shrink-0">
                       <span>{dObj.getDate()}</span>
-                      <span className="text-[10px] text-[#6b8ec4] uppercase">
+                      <span className="text-[10px] text-[#9c6375] uppercase">
                         {dObj
                           .toLocaleDateString('pt-BR', { weekday: 'short' })
                           .replace('.', '')}
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#2a437e] flex items-center gap-1 capitalize truncate">
+                      <div className="text-xs font-extrabold text-[#6b3a4a] flex items-center gap-1 capitalize truncate">
                         {dayCalc.isFreeDay && raw.isFreeDay && (
                           <Award className="w-3 h-3 text-[#b7791f] fill-[#f5b942] shrink-0" />
                         )}
                         <span className="truncate">{formatFriendlyDate(dObj)}</span>
                       </div>
-                      <p className="text-[11px] font-semibold text-[#6b8ec4] truncate">
+                      <p className="text-[11px] font-semibold text-[#9c6375] truncate">
                         {dayCalc.consumedCalories > 0
                           ? `${dayCalc.consumedCalories} / ${dayCalc.effectiveCalories} kcal`
                           : `${dayCalc.effectiveCalories} kcal meta`}{' '}
@@ -432,7 +432,7 @@ export const AgendaTab: React.FC<AgendaTabProps> = ({
                         ? 'bg-[#e7f9f1] text-[#1d9a6c]'
                         : isZeroed
                         ? 'bg-[#ffe8ec] text-[#d94b64]'
-                        : 'bg-[#e6f0ff] text-[#6b8ec4]'
+                        : 'bg-[#ffe6ed] text-[#9c6375]'
                     }`}
                   >
                     {prod.checklistDone}/6

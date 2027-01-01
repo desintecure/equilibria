@@ -42,17 +42,17 @@ export const CELEBRATION_IMAGES: readonly string[] = [
   'https://64.media.tumblr.com/ef6ac2159ee15ec92787173c81857c1f/f978e868a447b82a-19/s1280x1920/91a197c5f99305ceb6bab52c4e1a336455e2cfb1.gifv',
   'https://64.media.tumblr.com/aefd62274efafebef8b7880c2eff7b3f/6f19f214984d1eb8-c7/s1280x1920/ed9ee1a992f49d9eaffcb1738817ced0a1d45bdc.gifv',
   'https://64.media.tumblr.com/730188e5d202a132c6cdbd719608439b/6f19f214984d1eb8-50/s1280x1920/e37dc85e0d52eb6125f1f2a62cfa103aef5df152.gifv',
+  'https://64.media.tumblr.com/319f0351e74b78354165c0af324c12aa/845e61d4a10b04c7-c7/s1280x1920/65b755303fc7e554a09f4946af2b5c23e055158e.gifv',
+  'https://64.media.tumblr.com/e8a7e37a10c151f17669bb4f72fbdb9d/2b3b22314c68eec5-90/s540x810/2c15bbff27d3a4e50fe264391a4930c85a49b3f8.gifv',
+  'https://64.media.tumblr.com/206be5a5404bfcb0eacdd25a6696df55/c4aacc1048451014-dc/s1280x1920/85d230b9a629e30fd8cbcc8adbe23e18ddf502df.gifv',
+  'https://64.media.tumblr.com/4debd9c3f46a6cc9b4060ff07e1f9063/ddd2b1080e5cf211-a8/s1280x1920/b0347de05ba17ea92b16fdf181213d1da692e6ee.gifv',
+  'https://64.media.tumblr.com/cc01b195572663413d034af1ca03e99c/2b3b22314c68eec5-78/s1280x1920/3a68a2ca73c86fe420417df5bf38fc17221f56c1.gifv',
 ];
 
-export const BASE_MILESTONES = [5, 10, 15, 30, 60, 90] as const;
+export const BASE_MILESTONES = [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 45, 60, 75, 90, 120] as const;
 
 export function getAchievedMilestone(streak: number): number | null {
-  if (streak < 5) return null;
-  if (streak >= 365 && streak < 390) return 365;
-  if (streak >= 120) {
-    const step = Math.floor(streak / 30) * 30;
-    return step === 360 && streak >= 365 ? 365 : step;
-  }
+  if (streak < 1) return null;
   for (let i = BASE_MILESTONES.length - 1; i >= 0; i--) {
     if (streak >= BASE_MILESTONES[i]) return BASE_MILESTONES[i];
   }

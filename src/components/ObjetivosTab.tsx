@@ -6,6 +6,7 @@ import {
   ConcursoGoalStatus,
 } from '../types';
 import { getDoomscrollingStats } from '../utils/productivity';
+import { CELEBRATION_IMAGES, CELEBRATION_MESSAGES } from '../data/celebrations';
 import {
   Trophy,
   Languages,
@@ -17,6 +18,9 @@ import {
   Minus,
   Check,
   Flame,
+  Award,
+  Sparkles,
+  Lock,
 } from 'lucide-react';
 
 const ENGLISH_STATUSES: EnglishGoalStatus[] = [
@@ -63,24 +67,24 @@ const GoalSubtaskWidget: React.FC<{
               handleAdd();
             }
           }}
-          className="flex-1 min-w-0 bg-white border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+          className="flex-1 min-w-0 bg-white border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
         />
         <button
           type="button"
           onClick={handleAdd}
-          className="px-3.5 py-2 rounded-xl bg-[#5289f6] text-white text-xs font-extrabold hover:bg-[#4178e8] shrink-0 shadow-xs transition-all flex items-center gap-1"
+          className="px-3.5 py-2 rounded-xl bg-[#ff758c] text-white text-xs font-extrabold hover:bg-[#ff5c89] shrink-0 shadow-xs transition-all flex items-center gap-1"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Adicionar</span>
         </button>
       </div>
 
-      <div className="bg-white/80 border border-[#cde1ff] rounded-2xl p-2.5 space-y-1.5">
-        <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+      <div className="bg-white/80 border border-[#ffb3c6] rounded-2xl p-2.5 space-y-1.5">
+        <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
           Tarefas / Checklist ({subtasks.length})
         </p>
         {subtasks.length === 0 ? (
-          <p className="text-xs font-medium text-[#6b8ec4] italic py-0.5 text-center">
+          <p className="text-xs font-medium text-[#9c6375] italic py-0.5 text-center">
             Nenhuma tarefa adicionada ainda.
           </p>
         ) : (
@@ -88,20 +92,20 @@ const GoalSubtaskWidget: React.FC<{
             {subtasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff]/70 rounded-xl px-3 py-1.5 text-xs"
+                className="flex items-center justify-between gap-2 bg-[#fff0f3] border border-[#ffb3c6]/70 rounded-xl px-3 py-1.5 text-xs"
               >
                 <label className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={task.completed}
                     onChange={() => onToggle(task.id)}
-                    className="w-4 h-4 rounded text-[#5289f6] focus:ring-[#5289f6] cursor-pointer"
+                    className="w-4 h-4 rounded text-[#ff758c] focus:ring-[#ff758c] cursor-pointer"
                   />
                   <span
                     className={`font-bold truncate ${
                       task.completed
-                        ? 'line-through text-[#6b8ec4]'
-                        : 'text-[#2a437e]'
+                        ? 'line-through text-[#9c6375]'
+                        : 'text-[#6b3a4a]'
                     }`}
                   >
                     {task.title}
@@ -110,7 +114,7 @@ const GoalSubtaskWidget: React.FC<{
                 <button
                   type="button"
                   onClick={() => onDelete(task.id)}
-                  className="text-[#6b8ec4] hover:text-[#d94b64] px-1.5 py-0.5 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
+                  className="text-[#9c6375] hover:text-[#d94b64] px-1.5 py-0.5 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
                   title="Excluir tarefa"
                 >
                   Excluir
@@ -129,6 +133,7 @@ interface ObjetivosTabProps {
   weeksData: Record<string, WeekData>;
   onUpdateSettings: (updated: UserSettings) => void;
   onGoToPeso: () => void;
+  productiveStreak?: number;
 }
 
 export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
@@ -136,6 +141,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
   weeksData,
   onUpdateSettings,
   onGoToPeso,
+  productiveStreak = 0,
 }) => {
   const goals = userSettings.annualGoals;
   const doomStats = getDoomscrollingStats(weeksData, userSettings);
@@ -269,12 +275,12 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
     <div className="pb-28 pt-4 px-4 max-w-md mx-auto space-y-4 text-left animate-fadeIn">
       {/* Banner header */}
       <div className="app-card p-4 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#e6f0ff] to-[#5289f6] flex items-center justify-center text-white shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ffe6ed] to-[#ff758c] flex items-center justify-center text-white shrink-0 shadow-xs">
           <Trophy className="w-5 h-5" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-base font-extrabold text-[#2a437e]">6 Objetivos do Ano</h2>
-          <p className="text-xs font-semibold text-[#6b8ec4]">
+          <h2 className="text-base font-extrabold text-[#6b3a4a]">6 Objetivos do Ano</h2>
+          <p className="text-xs font-semibold text-[#9c6375]">
             Execução diária transforma meta em resultado.
           </p>
         </div>
@@ -284,10 +290,10 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
       <div className="app-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
               <Languages className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
+            <h3 className="text-sm font-extrabold text-[#6b3a4a] leading-tight">
               1. Conseguir certificado B2 ou acima no inglês
             </h3>
           </div>
@@ -310,8 +316,8 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                   active
                     ? status === 'Concluído'
                       ? 'bg-[#3ecf8e] text-white border-[#3ecf8e]'
-                      : 'bg-[#5289f6] text-white border-[#5289f6]'
-                    : 'bg-[#f2f7ff] text-[#2a437e] border-[#cde1ff] hover:bg-[#e6f0ff]'
+                      : 'bg-[#ff758c] text-white border-[#ff758c]'
+                    : 'bg-[#fff0f3] text-[#6b3a4a] border-[#ffb3c6] hover:bg-[#ffe6ed]'
                 }`}
               >
                 {status}
@@ -327,7 +333,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           onChange={(e) =>
             updateGoals({ english: { ...goals.english, note: e.target.value } })
           }
-          className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+          className="w-full min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
         />
 
         <GoalSubtaskWidget
@@ -343,10 +349,10 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
       <div className="app-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
               <Landmark className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
+            <h3 className="text-sm font-extrabold text-[#6b3a4a] leading-tight">
               2. Passar em um concurso público
             </h3>
           </div>
@@ -369,8 +375,8 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                   active
                     ? status === 'Aprovada'
                       ? 'bg-[#3ecf8e] text-white border-[#3ecf8e]'
-                      : 'bg-[#5289f6] text-white border-[#5289f6]'
-                    : 'bg-[#f2f7ff] text-[#2a437e] border-[#cde1ff] hover:bg-[#e6f0ff]'
+                      : 'bg-[#ff758c] text-white border-[#ff758c]'
+                    : 'bg-[#fff0f3] text-[#6b3a4a] border-[#ffb3c6] hover:bg-[#ffe6ed]'
                 }`}
               >
                 {status}
@@ -386,7 +392,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           onChange={(e) =>
             updateGoals({ concurso: { ...goals.concurso, note: e.target.value } })
           }
-          className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+          className="w-full min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
         />
 
         <GoalSubtaskWidget
@@ -403,39 +409,39 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
       {/* 4. Doomscrolling (auto from daily checklist) */}
       <div className="app-card p-5 space-y-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
             <Smartphone className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
+            <h3 className="text-sm font-extrabold text-[#6b3a4a] leading-tight">
               4. Reduzir o doomscrolling
             </h3>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Atualizado automaticamente pelo checklist diário
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4] flex items-center gap-1">
-              <Flame className="w-3 h-3 text-[#5289f6]" /> Sequência limpa
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375] flex items-center gap-1">
+              <Flame className="w-3 h-3 text-[#ff758c]" /> Sequência limpa
             </p>
-            <p className="text-xl font-extrabold text-[#2a437e] mt-0.5">
+            <p className="text-xl font-extrabold text-[#6b3a4a] mt-0.5">
               {doomStats.streak}{' '}
-              <span className="text-xs font-bold text-[#6b8ec4]">
+              <span className="text-xs font-bold text-[#9c6375]">
                 {doomStats.streak === 1 ? 'dia' : 'dias'}
               </span>
             </p>
           </div>
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
               Últimos 30 dias
             </p>
             <p
               className={`text-xl font-extrabold mt-0.5 ${
                 doomStats.last30DaysLogged === 0
-                  ? 'text-[#6b8ec4]'
+                  ? 'text-[#9c6375]'
                   : doomStats.ratePercent >= 70
                   ? 'text-[#1d9a6c]'
                   : doomStats.ratePercent >= 40
@@ -445,7 +451,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
             >
               {doomStats.last30DaysLogged > 0 ? `${doomStats.ratePercent}%` : '—'}
             </p>
-            <p className="text-[10px] font-semibold text-[#6b8ec4]">
+            <p className="text-[10px] font-semibold text-[#9c6375]">
               {doomStats.last30DaysAvoided}/{doomStats.last30DaysLogged} dias registrados
             </p>
           </div>
@@ -458,7 +464,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           onChange={(e) =>
             updateGoals({ doomscrolling: { ...goals.doomscrolling, note: e.target.value } })
           }
-          className="w-full min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+          className="w-full min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
         />
 
         <GoalSubtaskWidget
@@ -478,12 +484,12 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
               className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                 isOverBookGoal
                   ? 'bg-[#f5b942]/25 text-[#b7791f]'
-                  : 'bg-[#e6f0ff] text-[#5289f6]'
+                  : 'bg-[#ffe6ed] text-[#ff758c]'
               }`}
             >
               <BookOpen className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
+            <h3 className="text-sm font-extrabold text-[#6b3a4a] leading-tight">
               5. Ler no mínimo 10 livros no ano
             </h3>
           </div>
@@ -496,14 +502,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
               10 / 10 · Meta batida!
             </span>
           ) : (
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#e6f0ff] text-[#2a437e] shrink-0">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#ffe6ed] text-[#6b3a4a] shrink-0">
               {bookCount} / 10
             </span>
           )}
         </div>
 
         {/* Counter controls */}
-        <div className="flex items-center justify-between bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl px-4 py-2.5">
+        <div className="flex items-center justify-between bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl px-4 py-2.5">
           <button
             type="button"
             onClick={() =>
@@ -511,17 +517,17 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                 books: { ...goals.books, count: Math.max(0, bookCount - 1) },
               })
             }
-            className="w-10 h-10 rounded-full bg-white border border-[#cde1ff] text-[#2a437e] flex items-center justify-center font-extrabold hover:bg-[#e6f0ff] active:scale-95 transition-all"
+            className="w-10 h-10 rounded-full bg-white border border-[#ffb3c6] text-[#6b3a4a] flex items-center justify-center font-extrabold hover:bg-[#ffe6ed] active:scale-95 transition-all"
             aria-label="Diminuir livros"
           >
             <Minus className="w-4 h-4" />
           </button>
 
           <div className="text-center">
-            <p className="text-2xl font-extrabold text-[#2a437e] leading-none">
+            <p className="text-2xl font-extrabold text-[#6b3a4a] leading-none">
               {bookCount}
             </p>
-            <p className="text-[11px] font-bold text-[#6b8ec4] mt-0.5">
+            <p className="text-[11px] font-bold text-[#9c6375] mt-0.5">
               {bookCount === 1 ? 'livro lido' : 'livros lidos'}
             </p>
           </div>
@@ -536,7 +542,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
             className={`w-10 h-10 rounded-full text-white flex items-center justify-center font-extrabold active:scale-95 transition-all shadow-xs ${
               bookCount >= 10
                 ? 'bg-[#f5b942] hover:bg-[#e0a630]'
-                : 'bg-[#5289f6] hover:bg-[#4178e8]'
+                : 'bg-[#ff758c] hover:bg-[#ff5c89]'
             }`}
             aria-label="Aumentar livros"
           >
@@ -546,10 +552,10 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
 
         {/* Progress bar with fixed marker at 10 */}
         <div className="space-y-1.5 pt-1">
-          <div className="relative w-full h-4 bg-[#f2f7ff] rounded-full border border-[#cde1ff] overflow-hidden">
+          <div className="relative w-full h-4 bg-[#fff0f3] rounded-full border border-[#ffb3c6] overflow-hidden">
             {/* Base portion (0 -> 10) in primary blue */}
             <div
-              className="h-full bg-[#5289f6] transition-all duration-500 absolute left-0 top-0"
+              className="h-full bg-[#ff758c] transition-all duration-500 absolute left-0 top-0"
               style={{ width: `${baseFillWidth}%` }}
             />
             {/* Overflow portion (11+) in vibrant gold */}
@@ -564,16 +570,16 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
             )}
             {/* Fixed marker line at 10 */}
             <div
-              className="absolute top-0 bottom-0 w-[2.5px] bg-[#2a437e]/80 z-10"
+              className="absolute top-0 bottom-0 w-[2.5px] bg-[#6b3a4a]/80 z-10"
               style={{ left: `calc(${marker10Left}% - 1px)` }}
               title="Meta: 10 livros"
             />
           </div>
 
-          <div className="relative h-4 text-[10px] font-extrabold text-[#6b8ec4]">
+          <div className="relative h-4 text-[10px] font-extrabold text-[#9c6375]">
             <span className="absolute left-0">0</span>
             <span
-              className="absolute -translate-x-1/2 text-[#2a437e]"
+              className="absolute -translate-x-1/2 text-[#6b3a4a]"
               style={{ left: `${marker10Left}%` }}
             >
               10
@@ -600,24 +606,24 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                   handleAddBook();
                 }
               }}
-              className="flex-1 min-w-0 bg-white border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="flex-1 min-w-0 bg-white border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
             <button
               type="button"
               onClick={handleAddBook}
-              className="px-3.5 py-2 rounded-xl bg-[#5289f6] text-white text-xs font-extrabold hover:bg-[#4178e8] shrink-0 shadow-xs transition-all flex items-center gap-1"
+              className="px-3.5 py-2 rounded-xl bg-[#ff758c] text-white text-xs font-extrabold hover:bg-[#ff5c89] shrink-0 shadow-xs transition-all flex items-center gap-1"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Adicionar</span>
             </button>
           </div>
 
-          <div className="bg-white/90 border border-[#cde1ff] rounded-2xl p-3 space-y-2">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6b8ec4]">
+          <div className="bg-white/90 border border-[#ffb3c6] rounded-2xl p-3 space-y-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#9c6375]">
               Lista de Livros ({bookList.length})
             </p>
             {bookList.length === 0 ? (
-              <p className="text-xs font-medium text-[#6b8ec4] italic py-1 text-center">
+              <p className="text-xs font-medium text-[#9c6375] italic py-1 text-center">
                 Nenhum livro cadastrado ainda. Adicione acima!
               </p>
             ) : (
@@ -625,20 +631,20 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                 {bookList.map((book) => (
                   <div
                     key={book.id}
-                    className="flex items-center justify-between gap-2 bg-[#f2f7ff] border border-[#cde1ff]/70 rounded-xl px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 bg-[#fff0f3] border border-[#ffb3c6]/70 rounded-xl px-3 py-2 text-xs"
                   >
                     <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={book.completed}
                         onChange={() => handleToggleBook(book.id)}
-                        className="w-4 h-4 rounded text-[#5289f6] focus:ring-[#5289f6] cursor-pointer"
+                        className="w-4 h-4 rounded text-[#ff758c] focus:ring-[#ff758c] cursor-pointer"
                       />
                       <span
                         className={`font-bold truncate ${
                           book.completed
-                            ? 'line-through text-[#6b8ec4]'
-                            : 'text-[#2a437e]'
+                            ? 'line-through text-[#9c6375]'
+                            : 'text-[#6b3a4a]'
                         }`}
                       >
                         {book.title}
@@ -647,7 +653,7 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteBook(book.id)}
-                      className="text-[#6b8ec4] hover:text-[#d94b64] px-2 py-1 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
+                      className="text-[#9c6375] hover:text-[#d94b64] px-2 py-1 transition-colors text-[11px] font-bold shrink-0 rounded-lg hover:bg-[#ffe8ec]"
                       title="Excluir livro"
                     >
                       Excluir
@@ -664,14 +670,14 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
       <div className="app-card p-5 space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6] shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c] shrink-0">
               <Scale className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm font-extrabold text-[#2a437e] leading-tight">
+              <h3 className="text-sm font-extrabold text-[#6b3a4a] leading-tight">
                 6. Chegar à casa dos 70 kg
               </h3>
-              <p className="text-[11px] font-semibold text-[#6b8ec4]">
+              <p className="text-[11px] font-semibold text-[#9c6375]">
                 Sincronizado com a aba Peso
               </p>
             </div>
@@ -679,39 +685,39 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
           <button
             type="button"
             onClick={onGoToPeso}
-            className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#e6f0ff] text-[#5289f6] hover:bg-[#d6e4ff] shrink-0"
+            className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#ffe6ed] text-[#ff758c] hover:bg-[#ffd1dc] shrink-0"
           >
             Atualizar peso
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-2.5">
-            <p className="text-[10px] font-bold text-[#6b8ec4]">Inicial</p>
-            <p className="text-sm font-extrabold text-[#2a437e]">{initialW} kg</p>
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-2.5">
+            <p className="text-[10px] font-bold text-[#9c6375]">Inicial</p>
+            <p className="text-sm font-extrabold text-[#6b3a4a]">{initialW} kg</p>
           </div>
-          <div className="bg-[#e6f0ff] border border-[#5289f6]/40 rounded-2xl p-2.5">
-            <p className="text-[10px] font-bold text-[#5289f6]">Atual</p>
-            <p className="text-sm font-extrabold text-[#2a437e]">{currentW} kg</p>
+          <div className="bg-[#ffe6ed] border border-[#ff758c]/40 rounded-2xl p-2.5">
+            <p className="text-[10px] font-bold text-[#ff758c]">Atual</p>
+            <p className="text-sm font-extrabold text-[#6b3a4a]">{currentW} kg</p>
           </div>
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-2.5">
-            <p className="text-[10px] font-bold text-[#6b8ec4]">Meta final</p>
-            <p className="text-sm font-extrabold text-[#2a437e]">{finalTargetW} kg</p>
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-2.5">
+            <p className="text-[10px] font-bold text-[#9c6375]">Meta final</p>
+            <p className="text-sm font-extrabold text-[#6b3a4a]">{finalTargetW} kg</p>
           </div>
         </div>
 
         {/* Bar 1: enter 70s (79.9 kg) */}
         <div className="space-y-1">
           <div className="flex items-center justify-between text-[11px] font-bold">
-            <span className="text-[#2a437e]">Entrar nos 70 (79,9 kg)</span>
-            <span className={reached70s ? 'text-[#1d9a6c]' : 'text-[#5289f6]'}>
+            <span className="text-[#6b3a4a]">Entrar nos 70 (79,9 kg)</span>
+            <span className={reached70s ? 'text-[#1d9a6c]' : 'text-[#ff758c]'}>
               {reached70s ? 'Conquistado!' : `Faltam ${remainingTo70s} kg · ${progressTo70s}%`}
             </span>
           </div>
-          <div className="w-full h-2.5 bg-[#f2f7ff] rounded-full overflow-hidden border border-[#cde1ff]">
+          <div className="w-full h-2.5 bg-[#fff0f3] rounded-full overflow-hidden border border-[#ffb3c6]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
-                reached70s ? 'bg-[#3ecf8e]' : 'bg-[#5289f6]'
+                reached70s ? 'bg-[#3ecf8e]' : 'bg-[#ff758c]'
               }`}
               style={{ width: `${progressTo70s}%` }}
             />
@@ -721,24 +727,99 @@ export const ObjetivosTab: React.FC<ObjetivosTabProps> = ({
         {/* Bar 2: final target weight */}
         <div className="space-y-1">
           <div className="flex items-center justify-between text-[11px] font-bold">
-            <span className="text-[#2a437e]">Rumo à meta final ({finalTargetW} kg)</span>
-            <span className={currentW <= finalTargetW ? 'text-[#1d9a6c]' : 'text-[#6b8ec4]'}>
+            <span className="text-[#6b3a4a]">Rumo à meta final ({finalTargetW} kg)</span>
+            <span className={currentW <= finalTargetW ? 'text-[#1d9a6c]' : 'text-[#9c6375]'}>
               {currentW <= finalTargetW
                 ? 'Meta final batida!'
                 : `Faltam ${remainingToFinal} kg · ${progressToFinal}%`}
             </span>
           </div>
-          <div className="w-full h-2.5 bg-[#f2f7ff] rounded-full overflow-hidden border border-[#cde1ff]">
+          <div className="w-full h-2.5 bg-[#fff0f3] rounded-full overflow-hidden border border-[#ffb3c6]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 currentW <= finalTargetW
                   ? 'bg-[#3ecf8e]'
-                  : 'bg-gradient-to-r from-[#8eb6ff] to-[#5289f6]'
+                  : 'bg-gradient-to-r from-[#ffb3c6] to-[#ff758c]'
               }`}
               style={{ width: `${progressToFinal}%` }}
             />
           </div>
         </div>
+      </div>
+
+      {/* Galeria de Conquistas no final da página Objetivos */}
+      <div className="app-card p-5 space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ffe6ed] to-[#ff758c] flex items-center justify-center text-white shrink-0 shadow-xs">
+            <Award className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm font-extrabold text-[#6b3a4a]">Galeria de Conquistas</h3>
+            <p className="text-[11px] font-semibold text-[#9c6375]">
+              Sequência atual: <span className="text-[#ff758c] font-extrabold">{productiveStreak} dias</span> produtivos
+            </p>
+          </div>
+        </div>
+
+        {(() => {
+          const unlocked = userSettings.unlockedMilestones || [];
+          const milestones = [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 45, 60, 75, 90, 120];
+
+          if (unlocked.length === 0) {
+            return (
+              <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-6 text-center space-y-2">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#ff758c] flex items-center justify-center mx-auto shadow-2xs">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <p className="text-xs font-extrabold text-[#6b3a4a]">Nenhuma conquista desbloqueada ainda</p>
+                <p className="text-[11px] font-semibold text-[#9c6375] leading-relaxed">
+                  Complete dias produtivos (4/6 no checklist diário) para desbloquear marcos de 1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 45, 60, 75, 90 e 120 dias com GIFs e mensagens fofinhas do Ahof!
+                </p>
+              </div>
+            );
+          }
+
+          return (
+            <div className="space-y-3">
+              {milestones.map((m) => {
+                const isUnlocked = unlocked.includes(m);
+                if (!isUnlocked) return null;
+
+                const imgIndex = (m * 7) % CELEBRATION_IMAGES.length;
+                const msgIndex = (m * 13) % CELEBRATION_MESSAGES.length;
+                const imgSrc = CELEBRATION_IMAGES[imgIndex];
+                const msgText = CELEBRATION_MESSAGES[msgIndex];
+
+                return (
+                  <div key={m} className="app-card p-4 space-y-3 border-2 border-[#9be3c5] bg-gradient-to-br from-white to-[#f0faf5]">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#e7f9f1] text-[#1d9a6c] flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5" /> Marco de {m} {m === 1 ? 'dia' : 'dias'}
+                      </span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#1d9a6c]">
+                        Desbloqueado ✓
+                      </span>
+                    </div>
+
+                    <div className="w-full h-48 rounded-2xl overflow-hidden bg-[#ffe6ed] border border-[#ffb3c6] shadow-xs relative">
+                      <img
+                        src={imgSrc}
+                        alt={`Conquista ${m} dias`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
+                    <div className="bg-white/90 border border-[#ffb3c6] rounded-2xl p-3 shadow-2xs">
+                      <p className="text-xs font-bold text-[#6b3a4a] leading-relaxed text-center">
+                        "{msgText}"
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })()}
       </div>
     </div>
   );

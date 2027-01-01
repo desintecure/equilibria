@@ -2,13 +2,13 @@
 
 @layer base {
   :root {
-    --bg-app: #f2f7ff;
+    --bg-app: #fff0f3;
     --card-bg: #ffffff;
-    --card-border: #cde1ff;
-    --text-main: #2a437e;
-    --text-soft: #6b8ec4;
-    --blue-baby: #e6f0ff;
-    --blue-accent: #5289f6;
+    --card-border: #ffb3c6;
+    --text-main: #6b3a4a;
+    --text-soft: #9c6375;
+    --pink-baby: #ffe0e6;
+    --pink-accent: #ff758c;
     --coral-bg: #ffe8ec;
     --coral-accent: #d94b64;
     --coral-border: #f7bcc8;
@@ -20,10 +20,16 @@
     --gold-accent: #b7791f;
   }
 
+  *, html, body, #root, button, input, textarea, select {
+    font-family: 'Poppins', sans-serif !important;
+  }
+
   html, body, #root {
-    background-color: #f2f7ff !important;
-    color: #2a437e !important;
-    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: #fff0f3 !important;
+    background-image: url('/assets/aistudio/42c2cdd0a601d0f61287d261a735971d_fffef81a.jpg') !important;
+    background-repeat: repeat !important;
+    background-size: 180px auto !important;
+    color: #6b3a4a !important;
     min-height: 100vh;
     margin: 0;
     padding: 0;
@@ -31,25 +37,29 @@
   }
 }
 
+.font-space-mono {
+  font-family: 'Space Mono', monospace !important;
+}
+
 .app-card {
   background-color: #ffffff !important;
-  border: 2px solid #cde1ff !important;
-  border-radius: 30px !important;
-  box-shadow: 0 12px 35px rgba(82, 137, 246, 0.08) !important;
+  border: 2.5px solid #ffb3c6 !important;
+  border-radius: 36px !important;
+  box-shadow: 0 14px 40px rgba(255, 117, 140, 0.12) !important;
 }
 
 .app-card-coral {
   background-color: #ffe8ec !important;
-  border: 2px solid #f7bcc8 !important;
-  border-radius: 26px !important;
-  box-shadow: 0 10px 28px rgba(217, 75, 100, 0.1) !important;
+  border: 2.5px solid #ff99ab !important;
+  border-radius: 30px !important;
+  box-shadow: 0 10px 28px rgba(217, 75, 100, 0.12) !important;
 }
 
 .app-card-gold {
   background-color: #fffaf0 !important;
-  border: 2px solid #f5d892 !important;
-  border-radius: 26px !important;
-  box-shadow: 0 10px 28px rgba(245, 185, 66, 0.12) !important;
+  border: 2.5px solid #f5d892 !important;
+  border-radius: 30px !important;
+  box-shadow: 0 10px 28px rgba(245, 185, 66, 0.15) !important;
 }
 
 .pill-btn {
@@ -59,19 +69,19 @@
 }
 
 .pb-safe {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 6px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
 }
 
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cde1ff;
+  background: #ffb3c6;
   border-radius: 9999px;
 }
 
@@ -99,4 +109,3 @@
     animation: none !important;
   }
 }
-

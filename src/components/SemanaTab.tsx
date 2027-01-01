@@ -104,8 +104,8 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
       {/* Weekly Circular Progress Card */}
       <div className="app-card p-6 flex flex-col items-center text-center relative overflow-hidden">
         <div className="w-full flex justify-start">
-          <div className="bg-[#e6f0ff] px-3 py-1 rounded-full text-xs font-extrabold text-[#2a437e] inline-flex items-center gap-1.5 border border-[#cde1ff]">
-            <Target className="w-3.5 h-3.5 text-[#5289f6]" /> Banco Semanal
+          <div className="bg-[#ffe6ed] px-3 py-1 rounded-full text-xs font-extrabold text-[#6b3a4a] inline-flex items-center gap-1.5 border border-[#ffb3c6]">
+            <Target className="w-3.5 h-3.5 text-[#ff758c]" /> Banco Semanal
           </div>
         </div>
 
@@ -116,7 +116,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               cx="50"
               cy="50"
               r="42"
-              className="stroke-[#d4e3fc]"
+              className="stroke-[#ffe0e6]"
               strokeWidth="10"
               fill="none"
             />
@@ -125,7 +125,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               cy="50"
               r="42"
               className={`transition-all duration-700 ease-out ${
-                remainingCalories < 0 ? 'stroke-[#d94b64]' : 'stroke-[#5289f6]'
+                remainingCalories < 0 ? 'stroke-[#d94b64]' : 'stroke-[#ff758c]'
               }`}
               strokeWidth="10"
               strokeDasharray={264}
@@ -135,15 +135,15 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
-            <span className="text-2xl font-extrabold text-[#2a437e]">
+            <span className="text-2xl font-extrabold text-[#6b3a4a]">
               {totalConsumed.toLocaleString('pt-BR')}
             </span>
-            <span className="text-xs font-semibold text-[#6b8ec4]">
+            <span className="text-xs font-semibold text-[#9c6375]">
               de {totalTarget.toLocaleString('pt-BR')} kcal
             </span>
             <span
               className={`text-[11px] font-extrabold mt-1 ${
-                remainingCalories >= 0 ? 'text-[#5289f6]' : 'text-[#d94b64]'
+                remainingCalories >= 0 ? 'text-[#ff758c]' : 'text-[#d94b64]'
               }`}
             >
               {remainingCalories >= 0
@@ -154,21 +154,21 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
         </div>
 
         {/* Exercise Bar */}
-        <div className="w-full bg-[#f2f7ff] p-4 rounded-2xl border border-[#cde1ff] space-y-2">
+        <div className="w-full bg-[#fff0f3] p-4 rounded-2xl border border-[#ffb3c6] space-y-2">
           <div className="flex items-center justify-between text-xs font-extrabold">
-            <span className="text-[#2a437e] flex items-center gap-1.5">
-              <Dumbbell className="w-3.5 h-3.5 text-[#5289f6]" /> Exercícios da Semana
+            <span className="text-[#6b3a4a] flex items-center gap-1.5">
+              <Dumbbell className="w-3.5 h-3.5 text-[#ff758c]" /> Exercícios da Semana
             </span>
-            <span className="text-[#6b8ec4]">
+            <span className="text-[#9c6375]">
               {totalExerciseDone} / {targetExercise} min
             </span>
           </div>
-          <div className="w-full h-3 bg-white rounded-full overflow-hidden p-0.5 border border-[#cde1ff]">
+          <div className="w-full h-3 bg-white rounded-full overflow-hidden p-0.5 border border-[#ffb3c6]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 exercisePercent >= 100
                   ? 'bg-[#3ecf8e]'
-                  : 'bg-gradient-to-r from-[#8eb6ff] to-[#5289f6]'
+                  : 'bg-gradient-to-r from-[#ffb3c6] to-[#ff758c]'
               }`}
               style={{ width: `${exercisePercent}%` }}
             />
@@ -180,53 +180,53 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
       <div className="app-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6]">
+            <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c]">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-sm font-extrabold text-[#2a437e]">
+              <h4 className="text-sm font-extrabold text-[#6b3a4a]">
                 Produtividade da Semana
               </h4>
-              <p className="text-[11px] font-semibold text-[#6b8ec4]">
+              <p className="text-[11px] font-semibold text-[#9c6375]">
                 Consistência real de segunda a domingo
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#e6f0ff] text-[#2a437e] shrink-0">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#ffe6ed] text-[#6b3a4a] shrink-0">
             {weeklyProd.productiveDays}/7 prod.
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3 flex items-center gap-2.5">
-            <BookOpen className="w-4 h-4 text-[#5289f6] shrink-0" />
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3 flex items-center gap-2.5">
+            <BookOpen className="w-4 h-4 text-[#ff758c] shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-[#6b8ec4] uppercase">Estudo</p>
-              <p className="text-sm font-extrabold text-[#2a437e]">{weeklyProd.studiedDays}/7 dias</p>
+              <p className="text-[10px] font-bold text-[#9c6375] uppercase">Estudo</p>
+              <p className="text-sm font-extrabold text-[#6b3a4a]">{weeklyProd.studiedDays}/7 dias</p>
             </div>
           </div>
 
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3 flex items-center gap-2.5">
-            <BookMarked className="w-4 h-4 text-[#5289f6] shrink-0" />
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3 flex items-center gap-2.5">
+            <BookMarked className="w-4 h-4 text-[#ff758c] shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-[#6b8ec4] uppercase">Leitura</p>
-              <p className="text-sm font-extrabold text-[#2a437e]">{weeklyProd.readDays}/7 dias</p>
+              <p className="text-[10px] font-bold text-[#9c6375] uppercase">Leitura</p>
+              <p className="text-sm font-extrabold text-[#6b3a4a]">{weeklyProd.readDays}/7 dias</p>
             </div>
           </div>
 
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3 flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#5289f6] shrink-0" />
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3 flex items-center gap-2.5">
+            <Sparkles className="w-4 h-4 text-[#ff758c] shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-[#6b8ec4] uppercase">Hobbies</p>
-              <p className="text-sm font-extrabold text-[#2a437e]">{weeklyProd.hobbyDays}/7 dias</p>
+              <p className="text-[10px] font-bold text-[#9c6375] uppercase">Hobbies</p>
+              <p className="text-sm font-extrabold text-[#6b3a4a]">{weeklyProd.hobbyDays}/7 dias</p>
             </div>
           </div>
 
-          <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-2xl p-3 flex items-center gap-2.5">
-            <Smartphone className="w-4 h-4 text-[#5289f6] shrink-0" />
+          <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-2xl p-3 flex items-center gap-2.5">
+            <Smartphone className="w-4 h-4 text-[#ff758c] shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-[#6b8ec4] uppercase">Sem Twitter</p>
-              <p className="text-sm font-extrabold text-[#2a437e]">
+              <p className="text-[10px] font-bold text-[#9c6375] uppercase">Sem Twitter</p>
+              <p className="text-sm font-extrabold text-[#6b3a4a]">
                 {weeklyProd.avoidedDoomscrollingDays}/7 dias
               </p>
             </div>
@@ -235,16 +235,16 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
       </div>
 
       {/* Highlight Card: Next Free Day */}
-      <div className="app-card p-5 bg-gradient-to-br from-[#e6f0ff]/60 to-white">
+      <div className="app-card p-5 bg-gradient-to-br from-[#ffe6ed]/60 to-white">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-[#fff8e6] border border-[#f5d892] flex items-center justify-center text-[#b7791f] shrink-0 shadow-xs">
             <Award className="w-5 h-5 fill-[#f5b942] text-[#b7791f]" />
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Próximo Dia Livre Disponível
             </h4>
-            <p className="text-xs font-extrabold text-[#5289f6]">
+            <p className="text-xs font-extrabold text-[#ff758c]">
               {calculatedWeek.nextFreeDayText}
             </p>
           </div>
@@ -255,16 +255,16 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
       {calculatedWeek.weeklyAdvice && (
         <div className="app-card p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6]">
+            <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c]">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h4 className="text-sm font-extrabold text-[#2a437e]">
+              <h4 className="text-sm font-extrabold text-[#6b3a4a]">
                 Status da Semana
               </h4>
               <p
                 className={`text-xs font-extrabold ${
-                  remainingCalories < 0 ? 'text-[#d94b64]' : 'text-[#5289f6]'
+                  remainingCalories < 0 ? 'text-[#d94b64]' : 'text-[#ff758c]'
                 }`}
               >
                 {calculatedWeek.weeklyAdvice.status}
@@ -272,9 +272,9 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
             </div>
           </div>
 
-          <div className="space-y-2 pt-1 border-t border-[#cde1ff]/60 text-xs">
-            <div className="bg-[#f2f7ff] p-3 rounded-2xl border border-[#cde1ff]/60 space-y-1">
-              <span className="font-extrabold text-[#2a437e] block">O que fazer:</span>
+          <div className="space-y-2 pt-1 border-t border-[#ffb3c6]/60 text-xs">
+            <div className="bg-[#fff0f3] p-3 rounded-2xl border border-[#ffb3c6]/60 space-y-1">
+              <span className="font-extrabold text-[#6b3a4a] block">O que fazer:</span>
               <p className="text-[#4d6d9e] font-semibold">{calculatedWeek.weeklyAdvice.whatToDo}</p>
             </div>
             <div className="bg-[#ffe8ec]/60 p-3 rounded-2xl border border-[#f7bcc8] space-y-1">
@@ -287,7 +287,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
 
       {/* Week Format Selector */}
       <div className="app-card p-5 space-y-3">
-        <h4 className="text-sm font-extrabold text-[#2a437e]">
+        <h4 className="text-sm font-extrabold text-[#6b3a4a]">
           Formato da Semana
         </h4>
         <div className="grid grid-cols-3 gap-2">
@@ -302,8 +302,8 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               onClick={() => handleFormatChange(opt.id)}
               className={`py-2.5 px-2 rounded-2xl text-[11px] font-extrabold transition-all border leading-tight ${
                 (currentWeekData.format || 'sat_sun') === opt.id
-                  ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e] shadow-xs'
-                  : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                  ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a] shadow-xs'
+                  : 'bg-white border-[#ffb3c6] text-[#9c6375]'
               }`}
             >
               {opt.label}
@@ -315,14 +315,14 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
       {/* Encaixar um extra Card */}
       <div className="app-card p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-[#e6f0ff] flex items-center justify-center text-[#5289f6]">
+          <div className="w-8 h-8 rounded-xl bg-[#ffe6ed] flex items-center justify-center text-[#ff758c]">
             <Flame className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-extrabold text-[#2a437e]">
+            <h4 className="text-sm font-extrabold text-[#6b3a4a]">
               Encaixar um Extra
             </h4>
-            <p className="text-[11px] font-semibold text-[#6b8ec4]">
+            <p className="text-[11px] font-semibold text-[#9c6375]">
               Lance o extra e veja o impacto antes de confirmar
             </p>
           </div>
@@ -335,7 +335,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               placeholder="Ex: Sorvete"
               value={extraName}
               onChange={(e) => setExtraName(e.target.value)}
-              className="col-span-8 min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="col-span-8 min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-semibold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
             <input
               type="number"
@@ -345,7 +345,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               onChange={(e) =>
                 setExtraCalories(e.target.value === '' ? '' : Number(e.target.value))
               }
-              className="col-span-4 min-w-0 bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-xs font-bold text-[#2a437e] focus:outline-none focus:border-[#5289f6]"
+              className="col-span-4 min-w-0 bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-xs font-bold text-[#6b3a4a] focus:outline-none focus:border-[#ff758c]"
             />
           </div>
 
@@ -355,8 +355,8 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               onClick={() => setExtraMode('free_day')}
               className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
                 extraMode === 'free_day'
-                  ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                  : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                  ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                  : 'bg-white border-[#ffb3c6] text-[#9c6375]'
               }`}
             >
               Abater do Dia Livre
@@ -366,8 +366,8 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
               onClick={() => setExtraMode('divide')}
               className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
                 extraMode === 'divide'
-                  ? 'bg-[#e6f0ff] border-[#5289f6] text-[#2a437e]'
-                  : 'bg-white border-[#cde1ff] text-[#6b8ec4]'
+                  ? 'bg-[#ffe6ed] border-[#ff758c] text-[#6b3a4a]'
+                  : 'bg-white border-[#ffb3c6] text-[#9c6375]'
               }`}
             >
               Dividir nos próximos
@@ -375,7 +375,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
           </div>
 
           {extraKcalNum > 0 && (
-            <div className="bg-[#f2f7ff] border border-[#cde1ff] rounded-xl px-3 py-2 text-[11px] font-bold text-[#2a437e]">
+            <div className="bg-[#fff0f3] border border-[#ffb3c6] rounded-xl px-3 py-2 text-[11px] font-bold text-[#6b3a4a]">
               {extraMode === 'free_day'
                 ? `Prévia: Dia Livre/maior meta cai de ${previewFreeDay} para ${Math.max(
                     floor,
@@ -387,7 +387,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
 
           <button
             type="submit"
-            className="w-full py-2.5 bg-[#5289f6] hover:bg-[#4178e8] text-white rounded-full text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 bg-[#ff758c] hover:bg-[#ff5c89] text-white rounded-full text-xs font-extrabold shadow-xs transition-all flex items-center justify-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Confirmar e descontar do banco
           </button>
@@ -400,17 +400,17 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
         )}
 
         {currentWeekData.extraItems && currentWeekData.extraItems.length > 0 && (
-          <div className="space-y-1.5 pt-2 border-t border-[#cde1ff]">
-            <span className="text-[11px] font-bold text-[#6b8ec4] block">
+          <div className="space-y-1.5 pt-2 border-t border-[#ffb3c6]">
+            <span className="text-[11px] font-bold text-[#9c6375] block">
               Extras registrados na semana:
             </span>
             {currentWeekData.extraItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between text-xs bg-[#f2f7ff] px-3 py-1.5 rounded-xl border border-[#cde1ff]/60"
+                className="flex items-center justify-between text-xs bg-[#fff0f3] px-3 py-1.5 rounded-xl border border-[#ffb3c6]/60"
               >
-                <span className="font-bold text-[#2a437e] truncate">{item.name}</span>
-                <span className="font-extrabold text-[#5289f6] shrink-0">
+                <span className="font-bold text-[#6b3a4a] truncate">{item.name}</span>
+                <span className="font-extrabold text-[#ff758c] shrink-0">
                   +{item.calories} kcal
                 </span>
               </div>
@@ -421,7 +421,7 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
 
       {/* Compact Mon-Sun List */}
       <div className="app-card p-5 space-y-3">
-        <h4 className="text-sm font-extrabold text-[#2a437e]">
+        <h4 className="text-sm font-extrabold text-[#6b3a4a]">
           Metas Calculadas da Semana
         </h4>
         <div className="space-y-2">
@@ -430,17 +430,17 @@ export const SemanaTab: React.FC<SemanaTabProps> = ({
             return (
               <div
                 key={dayCalc.dateStr}
-                className="p-3 bg-[#f2f7ff] rounded-2xl border border-[#cde1ff] flex items-center justify-between gap-2"
+                className="p-3 bg-[#fff0f3] rounded-2xl border border-[#ffb3c6] flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center font-extrabold text-xs text-[#2a437e] border border-[#cde1ff] shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center font-extrabold text-xs text-[#6b3a4a] border border-[#ffb3c6] shrink-0">
                     {dObj.getDate()}
                   </div>
                   <div className="min-w-0">
-                    <span className="text-xs font-extrabold text-[#2a437e] capitalize block truncate">
+                    <span className="text-xs font-extrabold text-[#6b3a4a] capitalize block truncate">
                       {dObj.toLocaleDateString('pt-BR', { weekday: 'long' })}
                     </span>
-                    <p className="text-[10px] font-semibold text-[#6b8ec4] truncate">
+                    <p className="text-[10px] font-semibold text-[#9c6375] truncate">
                       {dayCalc.effectiveCalories} kcal · {dayCalc.effectiveExerciseMinutes} min
                     </p>
                   </div>

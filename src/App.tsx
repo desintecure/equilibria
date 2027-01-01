@@ -39,7 +39,6 @@ import { AgendaTab } from './components/AgendaTab';
 import { SemanaTab } from './components/SemanaTab';
 import { ObjetivosTab } from './components/ObjetivosTab';
 import { PesoTab } from './components/PesoTab';
-import { ConquistasTab } from './components/ConquistasTab';
 import { CelebrationModal } from './components/CelebrationModal';
 import { DoomscrollingAlertModal } from './components/DoomscrollingAlertModal';
 
@@ -518,7 +517,7 @@ export default function App() {
       : BRAINROT_QUOTES[0];
 
   return (
-    <div className="min-h-screen bg-[#f2f7ff] text-[#2a437e] font-sans antialiased flex flex-col justify-between selection:bg-[#d6e4ff]">
+    <div className="min-h-screen bg-[#fff0f3] text-[#6b3a4a] font-sans antialiased flex flex-col justify-between selection:bg-[#ffd1dc]">
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         <Header summaryText={summaryText} />
 
@@ -577,6 +576,7 @@ export default function App() {
               weeksData={weeksData}
               onUpdateSettings={setSettings}
               onGoToPeso={() => setCurrentTab('peso')}
+              productiveStreak={productiveStreak}
             />
           )}
           {currentTab === 'peso' && (
@@ -589,12 +589,6 @@ export default function App() {
               onOpenTestCelebration={handleOpenTestCelebration}
               onExportBackup={handleExportBackup}
               onImportBackup={handleImportBackup}
-            />
-          )}
-          {currentTab === 'conquistas' && (
-            <ConquistasTab
-              userSettings={settings}
-              productiveStreak={productiveStreak}
             />
           )}
         </main>

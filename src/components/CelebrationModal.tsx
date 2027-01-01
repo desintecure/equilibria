@@ -13,9 +13,9 @@ interface CelebrationModalProps {
 }
 
 const SPARKLES = [
-  { left: '8%', top: '12%', delay: '0s', size: '8px', color: '#5289f6' },
+  { left: '8%', top: '12%', delay: '0s', size: '8px', color: '#ff758c' },
   { left: '22%', top: '6%', delay: '0.25s', size: '6px', color: '#f5b942' },
-  { left: '84%', top: '10%', delay: '0.1s', size: '9px', color: '#5289f6' },
+  { left: '84%', top: '10%', delay: '0.1s', size: '9px', color: '#ff758c' },
   { left: '91%', top: '28%', delay: '0.4s', size: '6px', color: '#3ecf8e' },
   { left: '5%', top: '42%', delay: '0.55s', size: '7px', color: '#9cc0ff' },
   { left: '78%', top: '76%', delay: '0.3s', size: '6px', color: '#f5b942' },
@@ -89,7 +89,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
       aria-modal="true"
       aria-labelledby="celebration-title"
     >
-      <div className="relative w-full max-w-[420px] max-h-[92dvh] overflow-y-auto bg-white border-2 border-[#cde1ff] rounded-[32px] shadow-2xl p-5 sm:p-6 text-center space-y-4">
+      <div className="relative w-full max-w-[420px] max-h-[92dvh] overflow-y-auto bg-white border-2 border-[#ffb3c6] rounded-[32px] shadow-2xl p-5 sm:p-6 text-center space-y-4">
         {/* Subtle CSS confetti / sparkles respecting prefers-reduced-motion */}
         <div
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[30px]"
@@ -113,8 +113,8 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
 
         {/* Badge pill */}
         <div className="relative flex items-center justify-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e6f0ff] border border-[#cde1ff] text-[#2a437e] text-[10px] font-extrabold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#5289f6]" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ffe6ed] border border-[#ffb3c6] text-[#6b3a4a] text-[10px] font-extrabold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-[#ff758c]" />
             {isTest ? `PRÉVIA · ${copy.badge}` : copy.badge}
           </span>
         </div>
@@ -123,23 +123,23 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
         <div className="relative space-y-1.5">
           <h2
             id="celebration-title"
-            className="text-xl sm:text-2xl font-extrabold text-[#2a437e] leading-tight"
+            className="text-xl sm:text-2xl font-extrabold text-[#6b3a4a] leading-tight"
           >
             {copy.title}
           </h2>
-          <p className="text-xs sm:text-sm font-semibold text-[#6b8ec4] leading-relaxed">
+          <p className="text-xs sm:text-sm font-semibold text-[#9c6375] leading-relaxed">
             {copy.message}
           </p>
         </div>
 
         {/* Responsive vertical image frame (single surprise image per achievement) */}
-        <div className="relative w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden bg-[#f2f7ff] border border-[#cde1ff] flex items-center justify-center min-h-[220px] max-h-[45dvh]">
+        <div className="relative w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden bg-[#fff0f3] border border-[#ffb3c6] flex items-center justify-center min-h-[220px] max-h-[45dvh]">
           {imgStage !== 'fallback' ? (
             <>
               {isImgLoading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f2f7ff] z-10 px-4">
-                  <Loader2 className="w-7 h-7 text-[#5289f6] animate-spin" />
-                  <p className="text-[11px] font-bold text-[#6b8ec4]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#fff0f3] z-10 px-4">
+                  <Loader2 className="w-7 h-7 text-[#ff758c] animate-spin" />
+                  <p className="text-[11px] font-bold text-[#9c6375]">
                     Carregando surpresa...
                   </p>
                 </div>
@@ -160,13 +160,13 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
             </>
           ) : (
             <div className="flex flex-col items-center justify-center gap-2 py-10 px-6 text-center">
-              <div className="w-16 h-16 rounded-full bg-[#e6f0ff] border border-[#cde1ff] flex items-center justify-center text-[#5289f6]">
+              <div className="w-16 h-16 rounded-full bg-[#ffe6ed] border border-[#ffb3c6] flex items-center justify-center text-[#ff758c]">
                 <PartyPopper className="w-8 h-8" />
               </div>
-              <p className="text-sm font-extrabold text-[#2a437e]">
+              <p className="text-sm font-extrabold text-[#6b3a4a]">
                 Sequência mantida com sucesso!
               </p>
-              <p className="text-[11px] font-semibold text-[#6b8ec4]">
+              <p className="text-[11px] font-semibold text-[#9c6375]">
                 Não deu para carregar a imagem agora, mas o marco é real.
               </p>
             </div>
@@ -178,7 +178,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5289f6] to-[#3f78ee] hover:from-[#4178e8] hover:to-[#3368d6] text-white text-sm font-extrabold shadow-md transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#ff758c] to-[#ff758c] hover:from-[#ff5c89] hover:to-[#ff5c89] text-white text-sm font-extrabold shadow-md transition-all flex items-center justify-center gap-1.5"
           >
             <span>Continuar firme</span>
             <Zap className="w-4 h-4 fill-white" />
